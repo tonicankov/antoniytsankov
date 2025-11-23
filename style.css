@@ -468,6 +468,50 @@ body {
   object-fit: cover;
   aspect-ratio: 3 / 4;
 }
+/* === PROJECTS APP === */
+
+.projects-page {
+  padding: 0 1rem 2.4rem;
+  color: #111827;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+.projects-header {
+  margin-bottom: 1rem;
+}
+
+.projects-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.projects-subtitle {
+  font-size: 0.82rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.projects-card {
+  background: #ffffff;
+  border-radius: 1.1rem;
+  padding: 1.2rem 1rem;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+  border: 1px solid #f3f4f6;
+  text-align: center;
+}
+
+.projects-under {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 0.3rem;
+}
+
+.projects-under-desc {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  line-height: 1.45;
+}
 
 /* === NOTES APP === */
 

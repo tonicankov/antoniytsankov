@@ -163,7 +163,32 @@ const apps = {
         </section>
       </div>
     `
-  },notes: {
+  },
+  projects: {
+  title: "Projects",
+  html: `
+    <div class="projects-page">
+      <header class="projects-header">
+        <h2 class="projects-title">Projects</h2>
+        <p class="projects-subtitle">
+          A collection of things I'm building. More coming soon.
+        </p>
+      </header>
+
+      <div class="projects-card">
+        <div class="projects-under">🚧 Under Construction 🚧</div>
+        <p class="projects-under-desc">
+          This section will showcase my full projects, will fix once i get my old github back.  
+          For now, it’s being built.
+        </p>
+      </div>
+    </div>
+  `
+},
+  
+  
+  
+  notes: {
   title: "Notes",
   html: `
     <div class="notes-page">
@@ -175,10 +200,10 @@ const apps = {
           Recent Note
         </div>
 
-        <h3 class="note-title">Thoughts on My Internship</h3>
-        <p class="note-preview">The lessons, surprises, and realities I discovered...</p>
+        <h3 class="note-title">My principles</h3>
+        <p class="note-preview">Reading Ray Dalio's book made me write that up</p>
 
-        <span class="note-date">Oct 12</span>
+        <span class="note-date">Oct 22</span>
         <a class="note-open-button" href="#" onclick="openNote(0)">Open</a>
       </div>
 
@@ -188,16 +213,16 @@ const apps = {
 
         <div class="note-row" onclick="openNote(0)">
           <div>
-            <div class="note-row-title">Thoughts on My Internship</div>
-            <div class="note-row-preview">Lessons, surprises, and insights...</div>
+            <div class="note-row-title">My principles</div>
+            <div class="note-row-preview">Reading Ray Dalio's book made me write that up</div>
           </div>
           <div class="note-row-arrow">›</div>
         </div>
 
         <div class="note-row" onclick="openNote(1)">
           <div>
-            <div class="note-row-title">Introducing Myself</div>
-            <div class="note-row-preview">A quick intro to who I am...</div>
+            <div class="note-row-title">My thoughts on running a marathon with no prep</div>
+            <div class="note-row-preview">Not a good idea, but..</div>
           </div>
           <div class="note-row-arrow">›</div>
         </div>
@@ -324,86 +349,103 @@ const apps = {
         <header class="fitness-header">
           <h2 class="fitness-title">Training &amp; Gym</h2>
           <p class="fitness-subtitle">
-            The sports I train and the lifts I care about.
+            The sports I train and PRs I care about.
           </p>
         </header>
+        <section class="fitness-section">
+          <h3 class="fitness-section-title">Key PRs (fill in later)</h3>
+          <div class="fitness-card">
+            <ul class="fitness-pr-list">
+              <li class="fitness-pr-item">
+                <span class="fitness-pr-lift">Body weight</span>
+                <span class="fitness-pr-value">72 kg</span>
+              </li>
+              <li class="fitness-pr-item">
+                <span class="fitness-pr-lift">Bench press</span>
+                <span class="fitness-pr-value">100 kg for 5 reps</span>
+              </li>
+              
+              <li class="fitness-pr-item">
+                <span class="fitness-pr-lift">Weighted Pull-ups</span>
+                <span class="fitness-pr-value">BW + 60 kg</span>
+              </li>
+              <li class="fitness-pr-item">
+                <span class="fitness-pr-lift">Weighted Dips</span>
+                <span class="fitness-pr-value">+50 kg for 10 reps</span>
+              </li>
+              <li class="fitness-pr-item">
+                <span class="fitness-pr-lift">Weighted Muscle-up</span>
+                <span class="fitness-pr-value">+10kg</span>
+              </li>
+              <li class="fitness-pr-item">
+                <span class="fitness-pr-lift">Marathon</span>
+                <span class="fitness-pr-value">4:20</span>
+              </li>
+                <li class="fitness-pr-item">
+                <span class="fitness-pr-lift">Broad jump</span>
+                <span class="fitness-pr-value">292cm</span>
+              </li>
+               <li class="fitness-pr-item">
+                <span class="fitness-pr-lift">400m</span>
+                <span class="fitness-pr-value">51</span>
+              </li>
+
+            </ul>
+            <p class="fitness-pr-note">
+             Broad jump and 400m are my U16 PRs from highschool, working back to them rn.
+            </p>
+          </div>
+        </section>
 
         <section class="fitness-section">
           <h3 class="fitness-section-title">Sports I Train</h3>
 
           <div class="fitness-card">
-            <div class="fitness-sport-name">Boxing</div>
-            <div class="fitness-sport-label">Combat sport · Conditioning</div>
+            <div class="fitness-sport-name">Bouldering</div>
+            <div class="fitness-sport-label"></div>
             <p class="fitness-sport-desc">
-              Multiple sessions per week focused on timing, footwork and conditioning.
-              It keeps my cardio honest and forces real sharpness under fatigue.
+              Picked it up recently. I like the problem solving part of it.
             </p>
             <div class="fitness-tags">
-              <span class="fitness-tag">Pad work</span>
-              <span class="fitness-tag">Sparring</span>
-              <span class="fitness-tag">Footwork</span>
+              
             </div>
+          </div>
+        </section>
+          <div class="fitness-card">
+            <div class="fitness-sport-name">Boxing</div>
+            <div class="fitness-sport-label">Figthing · Cardio</div>
+            <p class="fitness-sport-desc">
+              As beautiful as a combat sport can get. Not sparring often anymore, because I don't want the head trauma. Still doing some heavybag for cardio.
+            </p>
+            
           </div>
 
           <div class="fitness-card">
             <div class="fitness-sport-name">Strength Training</div>
             <div class="fitness-sport-label">Gym · Compound lifts</div>
             <p class="fitness-sport-desc">
-              Base is heavy compounds: bench, squats, rows, weighted pull-ups and shoulder work.
-              Goal is dense, athletic strength that transfers to everything else.
+              My version of therapy.
             </p>
             <div class="fitness-tags">
               <span class="fitness-tag">Bench</span>
-              <span class="fitness-tag">Squats</span>
+              <span class="fitness-tag">Dips</span>
               <span class="fitness-tag">Pull-ups</span>
             </div>
           </div>
-
           <div class="fitness-card">
-            <div class="fitness-sport-name">Conditioning</div>
-            <div class="fitness-sport-label">Engine work</div>
+            <div class="fitness-sport-name">Football</div>
+            <div class="fitness-sport-label">On the weekend</div>
             <p class="fitness-sport-desc">
-              Intervals, bag rounds and roadwork to keep the engine high enough
-              for hard rounds and long days without fading.
+              I play it recreationally, because of my friends.
             </p>
             <div class="fitness-tags">
-              <span class="fitness-tag">Intervals</span>
-              <span class="fitness-tag">Roadwork</span>
-              <span class="fitness-tag">Jump rope</span>
+              
             </div>
           </div>
-        </section>
 
-        <section class="fitness-section">
-          <h3 class="fitness-section-title">Key PRs (fill in later)</h3>
-          <div class="fitness-card">
-            <ul class="fitness-pr-list">
-              <li class="fitness-pr-item">
-                <span class="fitness-pr-lift">Bench Press</span>
-                <span class="fitness-pr-value">— kg</span>
-              </li>
-              <li class="fitness-pr-item">
-                <span class="fitness-pr-lift">Squat</span>
-                <span class="fitness-pr-value">— kg</span>
-              </li>
-              <li class="fitness-pr-item">
-                <span class="fitness-pr-lift">Deadlift</span>
-                <span class="fitness-pr-value">— kg</span>
-              </li>
-              <li class="fitness-pr-item">
-                <span class="fitness-pr-lift">Weighted Pull-ups</span>
-                <span class="fitness-pr-value">BW + — kg</span>
-              </li>
-              <li class="fitness-pr-item">
-                <span class="fitness-pr-lift">Best 1 km run</span>
-                <span class="fitness-pr-value">— : —</span>
-              </li>
-            </ul>
-            <p class="fitness-pr-note">
-              Replace the dashes with your real numbers when you want it locked in.
-            </p>
-          </div>
-        </section>
+          
+
+        
       </div>
     `
   },
@@ -413,7 +455,7 @@ const apps = {
     <div class="books-page">
       <header class="books-header">
         <h2 class="books-title">Library</h2>
-        <p class="books-subtitle">Books, movies and series I’ve actually finished.</p>
+        <p class="books-subtitle">Some books, movies and series I’ve finished.</p>
       </header>
 
       <section class="books-section">
@@ -436,6 +478,18 @@ const apps = {
             <div class="media-main">
               <div class="media-cover">BK</div>
               <div>
+                <div class="media-text-title">Turning pro</div>
+                <div class="media-text-meta"> Steven Pressfield </div>
+                <div class="media-text-rating">★★★★★ · Expands on the second part of his previous book</div>
+              </div>
+            </div>
+            <div class="media-arrow">›</div>
+          </div>
+
+          <div class="media-row" onclick="openMediaItem(2)">
+            <div class="media-main">
+              <div class="media-cover">BK</div>
+              <div>
                 <div class="media-text-title">The Almanack of Naval Ravikant</div>
                 <div class="media-text-meta"> Eric Jorgenson</div>
                 <div class="media-text-rating">★★★★☆ · Simple but worth the read</div>
@@ -444,7 +498,7 @@ const apps = {
             <div class="media-arrow">›</div>
           </div>
 
-          <div class="media-row" onclick="openMediaItem(2)">
+          <div class="media-row" onclick="openMediaItem(3)">
             <div class="media-main">
               <div class="media-cover">BK</div>
               <div>
@@ -487,7 +541,7 @@ const apps = {
             <div class="media-arrow">›</div>
           </div>
 
-          <div class="media-row" onclick="openMediaItem(1001)">
+          <div class="media-row" onclick="openMediaItem(1002)">
             <div class="media-main">
               <div class="media-cover">TV</div>
               <div>
@@ -654,98 +708,40 @@ const apps = {
         <header class="maps-header">
           <h2 class="maps-title">Places I’ve Been</h2>
           <p class="maps-subtitle">
-            Starting point in Varna, then bouncing around Europe.
+            I will implement a map at some point.
           </p>
         </header>
 
-        <section class="maps-card">
-          <div class="maps-map-wrapper">
-            <!-- world map background -->
-            <img src="icons/map.jpg" alt="World map" />
-
-            <!-- Pins (positions are rough but fine visually) -->
-            <div class="maps-pin maps-pin-home">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Varna</div>
-            </div>
-
-            <div class="maps-pin maps-pin-barcelona">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Barcelona</div>
-            </div>
-
-            <div class="maps-pin maps-pin-amsterdam">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Amsterdam</div>
-            </div>
-
-            <div class="maps-pin maps-pin-eindhoven">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Eindhoven</div>
-            </div>
-
-            <div class="maps-pin maps-pin-rotterdam">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Rotterdam</div>
-            </div>
-
-            <div class="maps-pin maps-pin-hague">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">The Hague</div>
-            </div>
-
-            <div class="maps-pin maps-pin-paris">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Paris</div>
-            </div>
-
-            <div class="maps-pin maps-pin-vienna">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Vienna</div>
-            </div>
-
-            <div class="maps-pin maps-pin-bologna">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Bologna</div>
-            </div>
-
-            <div class="maps-pin maps-pin-torino">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Torino</div>
-            </div>
-
-            <div class="maps-pin maps-pin-milano">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Milano</div>
-            </div>
-
-            <div class="maps-pin maps-pin-salerno">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Salerno</div>
-            </div>
-
-            <div class="maps-pin maps-pin-napoli">
-              <div class="maps-pin-dot"></div>
-              <div class="maps-pin-label">Napoli</div>
-            </div>
-          </div>
+        
 
           <div class="maps-list">
-            <div class="maps-list-title">Logged so far</div>
+            <div class="maps-list-title">some of the places I visited so far</div>
             <ul>
-              <li><strong>Home:</strong> Varna</li>
+              <li>Istanbul</li>
               <li>Barcelona</li>
               <li>Amsterdam</li>
-              <li>Eindhoven</li>
               <li>Rotterdam</li>
               <li>The Hague</li>
               <li>Paris</li>
               <li>Vienna</li>
-              <li>Bologna</li>
-              <li>Torino</li>
               <li>Milano</li>
-              <li>Salerno</li>
+              <li>Torino</li>
+              <li>Bologna</li>
+              <li>Florence</li>
+              <li>Amalfi</li>
               <li>Napoli</li>
+              <li>Bucharest</li>
+              <li>Brussels</li>
+            </ul>
+          </div>
+          <div class="maps-list">
+            <div class="maps-list-title">Trips I planned 2026</div>
+            <ul>
+              <li>Göteborg</li>
+              <li>Frankfurt</li>
+              <li>Japan</li>
+              <li></li>
+              
             </ul>
           </div>
         </section>
@@ -814,20 +810,41 @@ setInterval(updateTime, 60 * 1000);
 // Simple note data
 const notesData = [
   {
-    title: "Thoughts on My Internship",
-    date: "Oct 12",
+    title: "My principles",
+    date: "Oct 22",
     content: `
-      <h2>Thoughts on My Internship</h2>
-      <p>This is where you write your real note.</p>
-      <p>Talk about what happened, what you learned, anything.</p>
+      <h2> Some of my principles</h2>
+      
+      <p>Principle 1 Intense realism: prefer truth to comfort.</p>
+      <p>See things for what they are, and try to always act in a logical way,
+rather than act on feelings, or act on what you want to be true.
+Really obvious, sometimes hard for me to actively follow.
+Have to remind it to myself every once in a while.
+Originally got an in-depth explanation from Robert Greene and 50 Cent's book,
+then read about it in Ray Dalio's Principles.</p>
+      <p>Principle 2 A good actor will always choose the role they are afraid of.</p>
+      <p>I've heard Steven Pressfield say that. You can implement it in your life — when you have options of paths to take, and all seem like a good decision technically, but one scares you. Taking that path
+will make you grow the most. Pain + Reflection = Progress. I recently took up public speaking. I am not naturally talented in it. Trying it and improving on it has been much more rewarding
+than trying to improve in a field I am talented in. It is true that one has to focus on their strengths, but there are also fields which are required to be at a certain level; otherwise, they become a bottleneck.
+Taking up things you are not good at can radically improve neuroplasticity in the brain, which will make you learn better.</p>
+      <p>Principle 3 How do you build a good restaurant when the one down the street sucks. </p>
+      <p>I heard that phrase from Marc Andreessen. Every time I am faced with a problem (math, life) I try to invert and look at the opposite of it. The example with the restaurant:
+your first step will obviously be to go to the restaurant down the street and find out everything you don't like about it. When you start building your own, you will know exactly what not to do.</p>
+      <p>Principle 4 Action defines identity</p>
+      <p>Again, it is not an alien concept. You can sit there and talk about all your great ideas. If you don't do the work, you won't achieve anything. If you want to be a runner, you go out and run.
+You can buy all the equipment, do all the social signaling, but if you don't run consistently — you are not a runner.</p>
+      <p>Principle 5 Be open-minded</p>
+      <p>I have missed out on many opportunities, and would've missed out on many great friendships, because I used to be the opposite of open-minded. Luckily, I've made big progress on it.</p>
+      
     `
   },
   {
-    title: "Introducing Myself",
+    title: "My thoughts on running a marathon with no prep",
     date: "Oct 8",
     content: `
-      <h2>Introducing Myself</h2>
-      <p>A short introduction note.</p>
+      <h2>Running a marathon without any prep</h2>
+      <p>It is not a good idea. A marathon should be an enjoyable experience(maybe slighly painful) where you don't injure yourself. Do I regret it? - No. It reiterated the lesson for me about how important 
+      preaparation is. I also finished in around 4 hours which was very tough for me to do since that was my first time running in 5 years. Many people told me I would DNF - shows you sometimes have to be delusional and trust yourself. </p>
     `
   }
 ];
@@ -836,32 +853,94 @@ const mediaData = [
   {
     id: 0,
     type: "Book",
-    title: "Example Book Title",
-    year: "2024",
+    title: "Principles",
+    year: "2017",
     rating: "★★★★★",
     description: `
-      <p>This is where your real book commentary goes.</p>
-      <p>Talk about themes, what you liked, what surprised you, etc.</p>
+      <p>One of the most important books I've read. I believe everyone, no matter the field or stage in their life can learn something from it. Ray seems really down to earth, for a person with 11 figure net worth. </p>
+      
     `
   },
   {
     id: 1,
     type: "Book",
-    title: "Another Book",
-    year: "2023",
-    rating: "★★★★☆",
+    title: "Turning Pro",
+    year: "2013",
+    rating: "★★★★★",
     description: `
-      <p>Your real review goes here.</p>
+      <p>In his previous book The War of Art he has a chapter on turning pro. He extends on it really well in this one. 
+      The pro, :
+
+shows up every single day,
+
+does the work no matter how he feels,
+
+treats his craft like a duty, not a mood,
+
+works through fear,
+
+acts with intention,
+
+doesn’t wait for inspiration,
+
+doesn’t care about validation,
+
+doesn’t negotiate with excuses,
+
+becomes who he says he wants to be through action,
+
+uses resistance as a compass</p>
     `
   },
   {
     id: 2,
-    type: "Movie",
-    title: "Example Movie",
-    year: "2022",
+    type: "Book",
+    title: "Almanack of Naval Ravikant",
+    year: "2020",
     rating: "★★★★☆",
     description: `
-      <p>Short thought about the movie.</p>
+      <p>The main idea I got from that book is: if you are not creating leverage by writing code or creating media, you will become uncompetitive.</p>
+    `
+  },
+   {
+    id: 3,
+    type: "Book",
+    title: "The Ancient city",
+    year: "1864",
+    rating: "★★★★★",
+    description: `
+      <p>At first I thought this will be a history book. I believe its antrophology + political science. It can help you think better about modelling human behaviour, understanding power and group dynamics.</p>
+    `
+  },
+  {
+    id: 1000,
+    type: "TV",
+    title: "Sopranos",
+    year: "1999",
+    rating: "★★★★★",
+    description: `
+      <p>Best TV show ever made.</p>
+    `
+  },
+  {
+    id: 1001,
+    type: "TV",
+    title: "The Wire",
+    year: "2002",
+    rating: "★★★★★",
+    description: `
+      <p>When you start watching the show you think it is about cops and drug dealers. Then you watch into later seasons and you realize its about how the institutions of a country can fail 
+      its citizens and how the environment can shape outcomes. There was a politician who said everyone who wants to be in politics should watch it. I think everyone who is able to vote should watch it. </p>
+    `
+  },
+  {
+    id: 1002,
+    type: "TV",
+    title: "True Detective",
+    year: "2014",
+    rating: "★★★★★",
+    description: `
+      <p>Season 1 is the only worth watching; the seasons are not connected. The show is very cinematic and well crafted, but it stands out with its philosophical aspect. It makes you think about meaning. </p>
     `
   }
 ];
