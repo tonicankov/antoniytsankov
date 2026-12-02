@@ -1,142 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Antoniy's iPhone</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antoniy Tsankov</title>
+<meta name="description" content="Antoniy Tsankov, software engineer. BSc Computer Science and Engineering, TU Eindhoven.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, friendly, plain words; a person's work laptop, not a gimmick
+   IDEA: the laptop on Antoniy's desk, opened on his CV-like "About" window
+   PICTURE: an original layered-hills wallpaper behind real, draggable windows
+   COLOUR and TYPE: dusk sky, slate and pine hills, white windows; Inter throughout
+   LAYOUT: laptop centred on a desk tone; below 900px the screen becomes the whole page */
+:root{color-scheme:light dark;
+ --desk:light-dark(#e7e3dc,#121315);--ink:light-dark(#1d1d1f,#f2f2f4);--sub:light-dark(#5e6068,#a6a8b0);
+ --win:light-dark(#ffffff,#1f2023);--win2:light-dark(#f5f5f7,#28292d);--line:light-dark(#e3e3e8,#36373c);
+ --accent:light-dark(#0b63ce,#5fa8ff);--chip:light-dark(#eef3fb,#23304a);--chipink:light-dark(#0d4a96,#b9d5ff);
+ --bar:light-dark(rgba(255,255,255,.62),rgba(28,29,33,.62));
+ --sky1:light-dark(#9db5d4,#1a2340);--sky2:light-dark(#f3d4bf,#4a3b5c);--sun:light-dark(#fff1de,#e8d9b8);
+ --h1:light-dark(#8094b0,#2c3554);--h2:light-dark(#56717f,#223047);--h3:light-dark(#345549,#1a2a33);--h4:light-dark(#213b33,#111c21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.stage{height:100%;display:grid;place-items:center;padding:24px}
+.laptop{width:min(1200px,94vw,calc((100vh - 90px) * 1.6));display:flex;flex-direction:column;align-items:center}
+.lid{width:100%;background:#16171a;border-radius:20px 20px 8px 8px;padding:14px 14px 18px;box-shadow:0 0 0 1.5px #3a3b40 inset,0 30px 60px -30px rgba(0,0,0,.45)}
+.cam{width:6px;height:6px;border-radius:50%;background:#2c3440;margin:-8px auto 4px}
+.screen{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--sky1);container-type:inline-size}
+.base{width:112%;height:16px;background:linear-gradient(#cfd0d4,#9c9da3);border-radius:0 0 14px 14px;position:relative}
+.base::before{content:"";position:absolute;left:50%;top:0;width:14%;height:6px;transform:translateX(-50%);background:#a9aab0;border-radius:0 0 8px 8px}
+.wall{position:absolute;inset:0;width:100%;height:100%}
+.menubar{position:absolute;inset:0 0 auto;height:28px;display:flex;align-items:center;gap:18px;white-space:nowrap;padding:0 14px;background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:13px;z-index:900}
+.menubar b{font-weight:600}.menubar button:hover{color:var(--accent)}
+.mono{width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--win);display:grid;place-items:center;font-size:10px;font-weight:700}
+.menubar .sp{flex:1}
+.live{display:flex;align-items:center;gap:6px}.live i{width:7px;height:7px;border-radius:50%;background:#2fb457;box-shadow:0 0 0 3px rgba(47,180,87,.2)}
+.icons{position:absolute;top:40px;right:18px;bottom:84px;display:flex;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;gap:6px 10px}
+.ic{width:88px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;border-radius:8px;color:#fff;font-size:12px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.ic:hover,.ic:focus-visible{background:rgba(255,255,255,.18)}
+.ic svg,.ic img{width:50px;height:50px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.28))}
+.ic img{border-radius:12px;object-fit:cover;border:2px solid #fff}
+.trashbox{position:absolute;right:18px;bottom:12px}.mtrash{display:none}
+.dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;border-radius:22px;background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset;z-index:900}
+.dk{position:relative;width:52px;height:52px;display:grid;place-items:center;transition:transform .15s}
+.dk:hover{transform:translateY(-6px) scale(1.12)}
+.dk svg,.dk img{width:48px;height:48px}.dk img{border-radius:12px;object-fit:cover}
+.dk .tip{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);background:var(--win);color:var(--ink);font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.dk:hover .tip,.dk:focus-visible .tip{opacity:1}
+.dk.on::after{content:"";position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ink)}
+.win{position:absolute;display:flex;flex-direction:column;background:var(--win);border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 22px 50px -12px rgba(0,0,0,.45);overflow:hidden;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.win.max{inset:28px 0 0 0 !important;width:auto !important;height:auto !important;border-radius:0}
+.tb{flex:none;height:40px;display:grid;grid-template-columns:80px 1fr 80px;align-items:center;padding:0 14px;background:var(--win2);border-bottom:1px solid var(--line);cursor:grab;user-select:none;touch-action:none}
+.tb h2{margin:0;font-size:13px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lights{display:flex;gap:8px}.lights button{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 .5px rgba(0,0,0,.2) inset}
+.lights .c{background:#ff5f57}.lights .m{background:#febc2e}.lights .x{background:#28c840}
+.bd{flex:1;overflow:auto;overscroll-behavior:contain}
+.pad{padding:28px clamp(18px,4cqi,44px) 40px}
+h1{font-size:clamp(28px,3.6cqi,42px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:13px;font-weight:600;color:var(--sub);margin:30px 0 12px}
+p{margin:0 0 12px}
+.hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero img{width:104px;height:104px;border-radius:50%;object-fit:cover}.hero>div{flex:1 1 300px}
+.lead{color:var(--sub);font-size:16px;margin:0}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 12px;border-radius:999px;background:light-dark(#e8f6ec,#18301f);color:light-dark(#17692f,#8fe0a6);font-size:13px;font-weight:500}
+.status i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink)}
+.btn:hover{text-decoration:none;background:var(--win2)}.btn.pri{background:var(--ink);color:var(--win);border-color:var(--ink)}
+.intro{font-size:16px;max-width:64ch;margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.card:hover{border-color:var(--accent)}
+.card b{font-size:16px}.card span{color:var(--sub);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
+.chip{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--chip);color:var(--chipink);white-space:nowrap}
+.rows>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.rows>div>:first-child{color:var(--sub)}
+.hint{margin-top:30px;padding:14px 16px;border-radius:12px;background:var(--win2);font-size:14px;color:var(--sub)}
+.split{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);height:100%}
+.side{background:var(--win2);border-right:1px solid var(--line);padding:10px;overflow:auto}
+.side button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:14px}
+.side button.sel{background:light-dark(#fbe7a1,#5b4a17)}
+.side small{display:block;color:var(--sub);font-size:12px}
+.note{padding:24px clamp(16px,4cqi,40px);overflow:auto;max-width:72ch}.note h4{font-size:15px;margin:20px 0 4px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;padding:18px}
+.file{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:10px;font-size:13px;text-align:center}
+.file:hover{background:var(--win2)}.file svg{width:56px;height:56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;padding:12px}
+.grid button{aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--win2)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.lb{position:absolute;inset:40px 0 0;background:rgba(10,10,12,.94);display:grid;grid-template-rows:1fr auto;z-index:2}
+.lb img{width:100%;height:100%;object-fit:contain;padding:12px}
+.lb nav{display:flex;justify-content:center;gap:10px;padding:10px;color:#fff;align-items:center;font-size:13px}
+.lb nav button{min-height:36px;padding:0 14px;border-radius:8px;background:rgba(255,255,255,.14);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 0;border-top:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{display:grid;place-items:center;text-align:center;height:100%;padding:24px;color:var(--sub)}
+@media (max-width:900px){
+ body{overflow:hidden}.stage{padding:0;display:block}.laptop{width:100%;height:100%}
+ .lid{height:100%;padding:0;border-radius:0;box-shadow:none;background:none}.cam,.base{display:none}
+ .screen{aspect-ratio:auto;height:100dvh;border-radius:0}
+ .icons{left:12px;right:12px;top:40px;bottom:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-content:flex-start}
+ .trashbox{display:none}.mtrash{display:flex}.ic{width:76px}.menubar{gap:12px}.menubar>b{display:none}.win .bd{padding-bottom:84px}
+ .win{inset:28px 0 0 0 !important;width:auto !important;height:auto !important;border-radius:0}
+ .menubar .hide{display:none}
+ .dock{gap:4px;padding:6px 8px;max-width:calc(100% - 16px)}.dk{width:44px;height:44px}.dk svg,.dk img{width:40px;height:40px}.dk .tip{display:none}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.side button{flex:none;width:auto}
+}
+@media (prefers-reduced-motion:reduce){.win{animation:none}.dk{transition:none}}
+</style>
 </head>
 <body>
-  <div class="page-shell">
-    
-    <main class="main-layout">
-      
-
-      <section class="phone-wrapper">
-        <div class="phone">
-          
-
-          <div class="phone-screen" id="phone-screen">
-            <div class="phone-notch">
-              <div class="camera"></div>
-              <div class="speaker"></div>
-            </div>
-            <div class="status-bar">
-              <span class="time" id="status-time"></span>
-              <span class="status-dots">●●●</span>
-            </div>
-            <!-- App window overlay -->
-            <div class="app-overlay" id="app-overlay">
-              <div class="app-window">
-                <header class="app-header">
-                  <div class="app-title" id="app-title"></div>
-                </header>
-
-                <div class="app-content" id="app-content"></div>
-
-                <!-- iPhone-style home bar: click to go “home” -->
-                <button class="app-close home-indicator" id="app-close" aria-label="Go home"></button>
-              </div>
-            </div>
-
-            <!-- Lock screen -->
-            <div class="lock-overlay active" id="lock-overlay">
-              <div class="lock-time" id="lock-time"></div>
-              <div class="lock-sub">Tap to unlock</div>
-            </div>
-
-            <!-- Home screen icons -->
-            <div class="icon-grid">
-              <button class="app-icon" data-app="contacts">
-                <span class="icon-emoji">
-                  <img src="icons/contacts.png" alt="Contacts icon">
-                </span>
-                <span class="icon-label">Contacts</span>
-              </button>
-
-              <button class="app-icon" data-app="gallery">
-                <span class="icon-emoji">
-                  <img src="icons/gallery.png" alt="Gallery icon">
-                </span>
-                <span class="icon-label">Gallery</span>
-              </button>
-
-              <button class="app-icon" data-app="projects">
-                <span class="icon-emoji">
-                  <img src="icons/projects.png" alt="Projects icon">
-                </span>
-                <span class="icon-label">Projects</span>
-              </button>
-
-              <button class="app-icon" data-app="notes">
-                <span class="icon-emoji">
-                  <img src="icons/notes.png" alt="Notes icon">
-                </span>
-                <span class="icon-label">Notes</span>
-              </button>
-
-              <button class="app-icon" data-app="music">
-                <span class="icon-emoji">
-                  <img src="icons/music.png" alt="Music icon">
-                </span>
-                <span class="icon-label">Music</span>
-              </button>
-
-              <button class="app-icon" data-app="fitness">
-                <span class="icon-emoji">
-                  <img src="icons/fitness.jfif" alt="Fitness icon">
-                </span>
-                <span class="icon-label">Fitness</span>
-              </button>
-
-                 <button class="app-icon" data-app="books">
-                <span class="icon-emoji">
-                  <img src="icons/books.png" alt="Books icon">
-                </span>
-                <span class="icon-label">Books</span>
-              </button>
-
-              
-
-              <button class="app-icon" data-app="maps">
-                <span class="icon-emoji">
-                  <img src="icons/maps.jpg" alt="Maps icon">
-                </span>
-                <span class="icon-label">Maps</span>
-              </button>
-            </div>
-
-            <div class="dock">
-              <a href="https://www.instagram.com/tonicankov/" target="_blank" class="dock-item">
-                  <img src="icons/instagram-icon.png" alt="Instagram">
-                  <span>Instagram</span>
-              </a>
-
-              <a href="https://www.linkedin.com/in/antoniy-tsankov-aba4b5240/" target="_blank" class="dock-item">
-                  <img src="icons/linkedin-icon.png" alt="LinkedIn">
-                  <span>LinkedIn</span>
-              </a>
-
-              <a href="https://github.com/tonicankov" target="_blank" class="dock-item">
-                  <img src="icons/github.png" alt="Github">
-                  <span>Github</span>
-              </a>
-
-              <a href="https://x.com/anthoniy1337" target="_blank" class="dock-item">
-                  <img src="icons/twitter-icon.png" alt="Twitter">
-                  <span>X</span>
-              </a>
-          </div>
-
-          <div class="phone-bottom"></div>
-        </div>
-      </section>
-    </main>
-
-    
+<div class="stage"><div class="laptop">
+ <div class="lid"><div class="cam"></div>
+  <div class="screen" id="screen">
+   <svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset=".62" stop-color="var(--sky2)"/></linearGradient>
+     <path id="pine" d="M0 0 L-14 34 H-6 L-18 62 H-4 L-4 74 H4 L4 62 H18 L6 34 H14 Z"/>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <circle cx="1080" cy="520" r="90" fill="var(--sun)" opacity=".9"/>
+    <path fill="var(--h1)" d="M0 600 L180 470 L320 540 L520 400 L700 520 L860 450 L1040 560 L1240 420 L1420 520 L1600 460 V1000 H0Z"/>
+    <path fill="var(--h2)" d="M0 680 L240 560 L420 640 L620 560 L860 660 L1080 580 L1300 670 L1600 580 V1000 H0Z"/>
+    <path fill="var(--h3)" d="M0 780 C260 690 420 760 640 720 S1060 660 1260 740 S1520 720 1600 700 V1000 H0Z"/>
+    <g fill="var(--h3)"><use href="#pine" x="110" y="700"/><use href="#pine" x="150" y="690" transform="scale(1)"/><use href="#pine" x="1380" y="680"/><use href="#pine" x="1420" y="694"/><use href="#pine" x="1460" y="684"/></g>
+    <path fill="var(--h4)" d="M0 870 C300 800 560 880 860 840 S1360 800 1600 850 V1000 H0Z"/>
+    <g fill="var(--h4)"><use href="#pine" x="40" y="790"/><use href="#pine" x="78" y="806"/><use href="#pine" x="1520" y="780"/><use href="#pine" x="1556" y="796"/><use href="#pine" x="700" y="806"/></g>
+   </svg>
+   <header class="menubar">
+    <span class="mono" aria-hidden="true">A</span><b>Antoniy Tsankov</b>
+    <button data-open="about">About</button><button data-open="projects">Projects</button><button data-open="contact">Contact</button>
+    <span class="sp"></span><span class="live hide"><i></i>Open to work</span><span id="clock"></span>
+   </header>
+   <nav class="icons" id="icons" aria-label="Desktop"></nav>
+   <div class="trashbox"><button class="ic" data-open="trash" id="trashic"></button></div>
+   <div id="wins"></div>
+   <nav class="dock" id="dock" aria-label="Dock"></nav>
   </div>
+ </div>
+ <div class="base"></div>
+</div></div>
+<script>
+{
+const EMAIL="tonicankov@gmail.com",GH="https://github.com/tonicankov",LI="https://www.linkedin.com/in/antoniy-tsankov-aba4b5240/";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  
-  <script src="script.js"></script>
+const projects=[
+ {id:"fittrack",name:"FitTrack",line:"A social fitness tracker for a group of friends.",repo:"Fittrack",
+  stack:["C#","ASP.NET Core 10","EF Core","MySQL","SignalR","React","TypeScript","Docker","GitHub Actions"],
+  body:`<p>Log workouts set by set, meals with calories and macros, and body weight. Set goals, follow what your friends share in a live feed, and see your progress on a dashboard.</p>
+  <h4>What went into it</h4><ul>
+  <li>Invite-only accounts with JWT authentication; joining through someone's invite makes you friends automatically.</li>
+  <li>Privacy per entry: every workout, meal and goal is private or shared with friends. Anything you may not see returns 404, exactly like something that does not exist.</li>
+  <li>A live feed over SignalR, and a progress dashboard for weight, weekly volume, calories and protein.</li>
+  <li>Tested with xUnit and Testcontainers, built in GitHub Actions, and deployed with Docker Compose behind Caddy with automatic HTTPS and daily database backups.</li></ul>`},
+ {id:"pipes",name:"Pipe end matching",line:"Ordering and rotating pipes so every weld joint lines up.",repo:"pipe-end-matching",
+  stack:["C#",".NET 8","Optimisation","xUnit"],
+  body:`<p>Given measured pipe ends, find the order, orientation and rotation of the pipes in a pipeline string so the hi-lo (radial misalignment) at every weld joint stays as small as possible. It is my own model of the problem, built to understand it, with synthetic data.</p>
+  <h4>How it works</h4><ul>
+  <li>For one joint, try every rotation of the incoming end and keep the one with the smallest worst-case gap: a minimax search that stops early once a rotation is already worse than the best.</li>
+  <li>The best joint depends only on the two ends, so every joint is computed once, in parallel, into a cost matrix.</li>
+  <li>Choosing the order is close to a travelling-salesman path, so it uses greedy starts plus 2-opt and swap local search.</li></ul>
+  <h4>What I found interesting</h4><p>A three-lobed pipe end has a constant diameter, so a diameter gauge calls it perfect, yet it still misaligns against a round pipe. There is a test for it.</p>`},
+ {id:"kelly",name:"Kelly betting simulator",line:"How bet sizing survives prediction-market noise.",repo:"polymarket_probability",
+  stack:["Python","Monte Carlo","Probability"],
+  body:`<p>A Monte Carlo simulation of Kelly bet sizing on prediction markets such as Polymarket. Each simulated bet draws a market price and an edge from random distributions, sizes the stake with fractional Kelly and a cap, and plays out the result.</p>
+  <h4>What it measures</h4><ul>
+  <li>Average and median final bankroll over 1,000 runs of 100 bets.</li>
+  <li>The ruin rate: how often the bankroll hits zero.</li>
+  <li>How full, half and quarter Kelly, and a maximum stake, trade growth against risk.</li></ul>`}
+];
+const notes=[
+ {t:"My principles",d:"Oct 2025",b:`<p>Written after reading Ray Dalio's <i>Principles</i>.</p>
+ <h4>1. Intense realism: prefer truth to comfort</h4><p>See things for what they are and act on logic, not on feelings or on what I want to be true. Obvious, and still hard to follow; I have to remind myself every once in a while.</p>
+ <h4>2. A good actor chooses the role they are afraid of</h4><p>Something I heard Steven Pressfield say. When several paths all look sensible and one scares you, that one will make you grow the most. I took up public speaking even though I am not naturally good at it, and improving there has been more rewarding than improving at what already comes easily. Some skills have to reach a certain level, or they become the bottleneck.</p>
+ <h4>3. How do you build a good restaurant when the one down the street is bad?</h4><p>From Marc Andreessen. When I face a problem I try to invert it: first find everything wrong with the restaurant down the street, and you know exactly what not to do.</p>
+ <h4>4. Action defines identity</h4><p>If you want to be a runner, you run. You can buy the gear and talk about it, but without running consistently you are not a runner.</p>
+ <h4>5. Be open-minded</h4><p>Being closed-minded cost me opportunities and nearly some great friendships. I have made big progress on it.</p>`},
+ {t:"A marathon with no preparation",d:"Oct 2025",b:`<p>Not a good idea. A marathon should be enjoyable, maybe slightly painful, and you should not get injured. Do I regret it? No. It reminded me how much preparation matters.</p><p>It was my first run in five years and I finished in 4:20. Many people told me I would not finish. Sometimes you have to trust yourself a little more than is reasonable.</p>`}
+];
+const photos=["marathon","paris","italy2","italy3","glow","climb","ezero","tech","dog","cat","cat2","razhojdam","italy","cool","wow"];
+const prs=[["Bench press","100 kg × 5"],["Weighted pull-up","+60 kg"],["Weighted dip","+50 kg × 10"],["Weighted muscle-up","+10 kg"],["Marathon","4:20"],["400 m (under-16)","51 s"],["Broad jump (under-16)","292 cm"]];
+const books=[["Principles","Ray Dalio","One of the most important books I have read. Anyone, in any field, can take something from it."],["Turning Pro","Steven Pressfield","The pro shows up every day, works through fear and does not wait for inspiration."],["The Almanack of Naval Ravikant","Eric Jorgenson","If you are not creating leverage through code or media, you will fall behind."],["The Ancient City","Fustel de Coulanges","Anthropology and political science more than history. Good for thinking about power and group dynamics."]];
+const shows=[["The Wire","Starts as cops and dealers, ends up being about how institutions fail people. Everyone who can vote should watch it."],["The Sopranos","The best show ever made."],["True Detective, season 1","Cinematic, and it makes you think about meaning."]];
+const films="Enemy · Synecdoche, New York · Nocturnal Animals · The Grey · Ghost Dog · There Will Be Blood · The Assassination of Jesse James";
+
+const ico={
+ folder:`<svg viewBox="0 0 64 64"><path d="M6 14a4 4 0 0 1 4-4h14l5 6h25a4 4 0 0 1 4 4v4H6z" fill="#3b8de0"/><rect x="6" y="20" width="52" height="36" rx="4" fill="#62adf2"/></svg>`,
+ notes:`<svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="8" fill="#fff"/><path d="M8 14a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v6H8z" fill="#f7c948"/><path d="M16 30h32M16 38h32M16 46h22" stroke="#d6d6dc" stroke-width="2"/></svg>`,
+ photos:`<svg viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="40" rx="6" fill="#ffd2a8" transform="rotate(-8 32 28)"/><rect x="10" y="14" width="44" height="42" rx="6" fill="#fff"/><rect x="14" y="18" width="36" height="28" rx="3" fill="#9db5d4"/><path d="M14 46l12-14 8 9 6-6 10 11z" fill="#345549"/><circle cx="42" cy="25" r="4" fill="#fff1de"/></svg>`,
+ train:`<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#1f2a2e"/><rect x="12" y="24" width="6" height="16" rx="2" fill="#ff7a59"/><rect x="18" y="20" width="6" height="24" rx="2" fill="#ff7a59"/><rect x="40" y="20" width="6" height="24" rx="2" fill="#ff7a59"/><rect x="46" y="24" width="6" height="16" rx="2" fill="#ff7a59"/><rect x="24" y="30" width="16" height="4" fill="#e9eef0"/></svg>`,
+ books:`<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#f2ede4"/><rect x="14" y="16" width="9" height="34" rx="2" fill="#c2452d"/><rect x="25" y="12" width="9" height="38" rx="2" fill="#2d5f8a"/><rect x="37" y="18" width="9" height="32" rx="2" fill="#3f7d5a" transform="rotate(12 41 34)"/><rect x="10" y="50" width="44" height="3" fill="#8a8275"/></svg>`,
+ trash:`<svg viewBox="0 0 64 64"><path d="M14 18h36l-3 38a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z" fill="#e6e8ec"/><rect x="10" y="12" width="44" height="7" rx="3" fill="#c9ccd3"/><path d="M26 26v26M32 26v26M38 26v26" stroke="#a3a7b0" stroke-width="2"/></svg>`,
+ mail:`<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#2f8cf0"/><rect x="13" y="19" width="38" height="27" rx="3" fill="#fff"/><path d="M14 21l18 14 18-14" fill="none" stroke="#2f8cf0" stroke-width="3"/></svg>`,
+ code:`<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#24292f"/><path d="M25 22l-10 10 10 10M39 22l10 10-10 10M35 18l-6 28" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ card:`<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#0a66c2"/><circle cx="24" cy="27" r="6" fill="#fff"/><path d="M14 44c1-7 5-10 10-10s9 3 10 10z" fill="#fff"/><path d="M38 24h14M38 31h14M38 38h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+ doc:`<svg viewBox="0 0 64 64"><path d="M14 4h26l12 12v42a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff"/><path d="M40 4v12h12" fill="#dfe3ea"/><path d="M20 28h24M20 35h24M20 42h16" stroke="#c2c7d0" stroke-width="2"/><text x="32" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#d93a2b" font-family="Inter,sans-serif">PDF</text></svg>`
+};
+const me=`<img src="img/profilepic_t.jpg" alt="">`;
+
+const apps={
+ about:{t:"About me",w:.66,h:.84,x:.06,y:.06,r:()=>`<div class="pad">
+  <div class="hero"><img src="img/profilepic_t.jpg" alt="Antoniy Tsankov">
+   <div><h1>Antoniy Tsankov</h1><p class="lead">Software engineer · BSc Computer Science and Engineering, TU Eindhoven</p>
+   <span class="status"><i></i>Open to software engineering roles · Eindhoven, NL</span></div></div>
+  <div class="btns"><a class="btn pri" href="mailto:${EMAIL}">Email me</a><a class="btn" href="${GH}" target="_blank" rel="noopener">GitHub</a><a class="btn" href="${LI}" target="_blank" rel="noopener">LinkedIn</a><a class="btn cvbtn" href="cv.pdf" target="_blank" hidden>CV (PDF)</a></div>
+  <p class="intro">I build full-stack applications and like problems with some maths in them: optimisation, probability, and systems that have to hold up in production. Recently that meant a social fitness tracker in .NET and React, and an optimiser that lines up pipeline welds.</p>
+  <h3>Projects</h3><div class="cards">${projects.map(p=>`<button class="card" data-open="p-${p.id}"><b>${esc(p.name)}</b><span>${esc(p.line)}</span><div class="chips">${p.stack.slice(0,4).map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div></button>`).join("")}</div>
+  <h3>Skills</h3><div class="rows">
+   <div><span>Languages</span><span>C#, TypeScript, Python, SQL</span></div>
+   <div><span>Backend</span><span>ASP.NET Core, Entity Framework Core, MySQL, SignalR</span></div>
+   <div><span>Frontend</span><span>React, Vite, Recharts</span></div>
+   <div><span>Tooling</span><span>Docker, GitHub Actions, xUnit, Testcontainers</span></div></div>
+  <h3>Education</h3><div class="rows"><div><span>2026</span><span><b>BSc Computer Science and Engineering</b><br>Eindhoven University of Technology</span></div></div>
+  <h3>Outside work</h3><p>Strength training, a marathon I did not train for, boxing, bouldering, and football on weekends. I read about how people and institutions work.</p>
+  <div class="hint">This is a working desktop. Close or shrink this window to look around: notes, photos, my training log and what I'm reading.</div></div>`},
+ projects:{t:"Projects",w:.5,h:.56,x:.2,y:.14,r:()=>`<div class="files">${projects.map(p=>`<button class="file" data-open="p-${p.id}">${ico.folder}${esc(p.name)}</button>`).join("")}<a class="file" href="${GH}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${ico.code}All code on GitHub</a></div>`},
+ notes:{t:"Notes",w:.58,h:.7,x:.14,y:.1,r:()=>`<div class="split"><div class="side">${notes.map((n,i)=>`<button data-note="${i}" class="${i?"":"sel"}">${esc(n.t)}<small>${esc(n.d)}</small></button>`).join("")}</div><div class="note" id="notebody">${noteHtml(0)}</div></div>`},
+ photos:{t:"Photos",w:.62,h:.74,x:.12,y:.08,r:()=>`<div class="grid">${photos.map((p,i)=>`<button data-ph="${i}" aria-label="Open photo ${i+1}"><img src="img/${p}_t.jpg" alt="" loading="lazy"></button>`).join("")}</div>`},
+ training:{t:"Training log",w:.36,h:.66,x:.34,y:.12,r:()=>`<div class="pad"><h3 style="margin-top:0">Personal records</h3><table>${prs.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>
+  <h3>What I train</h3><div class="rows"><div><span>Strength</span><span>My version of therapy. Bench, dips, pull-ups.</span></div><div><span>Boxing</span><span>Heavy bag for cardio; little sparring these days.</span></div><div><span>Bouldering</span><span>New; I like the problem solving.</span></div><div><span>Football</span><span>Weekends, with friends.</span></div></div></div>`},
+ library:{t:"Library",w:.46,h:.72,x:.26,y:.08,r:()=>`<div class="pad"><h3 style="margin-top:0">Books</h3><div class="rows">${books.map(b=>`<div><span>${esc(b[1])}</span><span><b>${esc(b[0])}</b><br>${esc(b[2])}</span></div>`).join("")}</div>
+  <h3>Series</h3><div class="rows">${shows.map(s=>`<div><span>${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div>
+  <h3>Films I keep recommending</h3><p>${esc(films)}</p></div>`},
+ contact:{t:"Contact",w:.34,h:.44,x:.33,y:.2,r:()=>`<div class="pad"><h3 style="margin-top:0">Get in touch</h3><div class="rows">
+  <div><span>Email</span><span><a href="mailto:${EMAIL}">${EMAIL}</a></span></div><div><span>LinkedIn</span><span><a href="${LI}" target="_blank" rel="noopener">antoniy-tsankov</a></span></div><div><span>GitHub</span><span><a href="${GH}" target="_blank" rel="noopener">tonicankov</a></span></div><div><span>Based in</span><span>Eindhoven, the Netherlands</span></div></div>
+  <div class="btns"><button class="btn pri" id="copy">Copy email address</button></div></div>`},
+ trash:{t:"Trash",w:.34,h:.38,x:.5,y:.36,r:()=>`<div class="empty"><div>${ico.trash.replace("<svg","<svg width='56' height='56'")}<p style="margin-top:10px"><b style="color:var(--ink)">phone-site-2025</b><br>My old personal site, shaped like an iPhone. It grew up into this laptop.</p></div></div>`}
+};
+projects.forEach(p=>apps["p-"+p.id]={t:p.name,w:.5,h:.72,x:.24,y:.1,r:()=>`<div class="pad"><h1 style="font-size:30px">${esc(p.name)}</h1><p class="lead">${esc(p.line)}</p><div class="chips" style="margin:14px 0 18px">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div><div class="note" style="padding:0">${p.body}</div><div class="btns"><a class="btn pri" href="${GH}/${p.repo}" target="_blank" rel="noopener">Code on GitHub</a></div></div>`});
+function noteHtml(i){return `<h1 style="font-size:28px">${esc(notes[i].t)}</h1><p class="lead" style="font-size:13px;margin-bottom:14px">${esc(notes[i].d)}</p>${notes[i].b}`}
+
+const desk=[["about","About me",me],["projects","Projects",ico.folder],["notes","Notes",ico.notes],["photos","Photos",ico.photos],["training","Training log",ico.train],["library","Library",ico.books]];
+const dockItems=[["about","About me",me],["projects","Projects",ico.folder],["notes","Notes",ico.notes],["photos","Photos",ico.photos],["contact","Contact",ico.mail],[GH,"GitHub",ico.code],[LI,"LinkedIn",ico.card]];
+const screen=document.getElementById("screen"),wins=document.getElementById("wins"),dock=document.getElementById("dock");
+document.getElementById("icons").innerHTML=desk.map(d=>`<button class="ic" data-open="${d[0]}">${d[2]}<span>${d[1]}</span></button>`).join("")+`<button class="ic mtrash" data-open="trash">${ico.trash}<span>Trash</span></button>`;
+document.getElementById("trashic").innerHTML=`${ico.trash}<span>Trash</span>`;
+dock.innerHTML=dockItems.map(d=>d[0].startsWith("http")?`<a class="dk" href="${d[0]}" target="_blank" rel="noopener" aria-label="${d[1]}">${d[2]}<span class="tip">${d[1]}</span></a>`:`<button class="dk" data-dock="${d[0]}" data-open="${d[0]}" aria-label="${d[1]}">${d[2]}<span class="tip">${d[1]}</span></button>`).join("");
+
+const open={};let z=20;
+const small=()=>matchMedia("(max-width:900px)").matches;
+function focus(id){const w=open[id];if(!w)return;w.style.zIndex=++z;}
+function mark(){dock.querySelectorAll("[data-dock]").forEach(b=>b.classList.toggle("on",!!open[b.dataset.dock]))}
+function openApp(id){
+ const a=apps[id];if(!a)return;
+ if(open[id]){open[id].hidden=false;focus(id);return}
+ const W=screen.clientWidth,H=screen.clientHeight,n=Object.keys(open).length*18;
+ const el=document.createElement("section");el.className="win";el.setAttribute("aria-label",a.t);
+ el.style.width=Math.round(W*a.w)+"px";el.style.height=Math.round(H*a.h)+"px";
+ el.style.left=Math.round(W*a.x+n)+"px";el.style.top=Math.round(28+H*a.y+n)+"px";
+ el.innerHTML=`<div class="tb"><div class="lights"><button class="c" aria-label="Close"></button><button class="m" aria-label="Minimise"></button><button class="x" aria-label="Full screen"></button></div><h2>${esc(a.t)}</h2><span></span></div><div class="bd">${a.r()}</div>`;
+ el.dataset.id=id;wins.appendChild(el);open[id]=el;focus(id);mark();
+ if(id==="about"||id.startsWith("p-"))el.querySelectorAll(".cvbtn").forEach(b=>{if(hasCV)b.hidden=false});
+}
+function closeApp(id){const w=open[id];if(!w)return;w.remove();delete open[id];mark()}
+
+screen.addEventListener("click",e=>{
+ const t=e.target.closest("[data-open],[data-note],[data-ph],.lights button,#copy,.lb button");if(!t)return;
+ const w=t.closest(".win");
+ if(t.matches(".lights button")){const id=w.dataset.id;
+  if(t.classList.contains("c"))closeApp(id);else if(t.classList.contains("m")){if(small())closeApp(id);else w.hidden=true}else w.classList.toggle("max");return}
+ if(t.dataset.open){openApp(t.dataset.open);return}
+ if(t.dataset.note){w.querySelectorAll("[data-note]").forEach(b=>b.classList.toggle("sel",b===t));w.querySelector("#notebody").innerHTML=noteHtml(+t.dataset.note);w.querySelector("#notebody").scrollTop=0;return}
+ if(t.dataset.ph){showPhoto(w,+t.dataset.ph);return}
+ if(t.id==="copy"){try{navigator.clipboard.writeText(EMAIL).then(()=>t.textContent="Copied",()=>t.textContent=EMAIL)}catch(_){t.textContent=EMAIL}return}
+ if(t.dataset.go){const lb=w.querySelector(".lb");if(t.dataset.go==="x")lb.remove();else showPhoto(w,(+lb.dataset.i+(+t.dataset.go)+photos.length)%photos.length)}
+});
+function showPhoto(w,i){let lb=w.querySelector(".lb");if(!lb){lb=document.createElement("div");lb.className="lb";w.appendChild(lb)}
+ lb.dataset.i=i;lb.innerHTML=`<img src="img/${photos[i]}.jpg" alt=""><nav><button data-go="-1">Previous</button><span>${i+1} / ${photos.length}</span><button data-go="1">Next</button><button data-go="x">Close</button></nav>`}
+wins.addEventListener("pointerdown",e=>{const w=e.target.closest(".win");if(!w)return;focus(w.dataset.id);
+ const tb=e.target.closest(".tb");if(!tb||e.target.closest("button")||small()||w.classList.contains("max"))return;
+ const sx=e.clientX,sy=e.clientY,ox=w.offsetLeft,oy=w.offsetTop,W=screen.clientWidth,H=screen.clientHeight;tb.setPointerCapture(e.pointerId);tb.style.cursor="grabbing";
+ const mv=ev=>{w.style.left=Math.min(W-80,Math.max(80-w.offsetWidth,ox+ev.clientX-sx))+"px";w.style.top=Math.min(H-50,Math.max(28,oy+ev.clientY-sy))+"px"};
+ const up=()=>{tb.removeEventListener("pointermove",mv);tb.removeEventListener("pointerup",up);tb.style.cursor=""};
+ tb.addEventListener("pointermove",mv);tb.addEventListener("pointerup",up)});
+wins.addEventListener("dblclick",e=>{const tb=e.target.closest(".tb");if(tb&&!e.target.closest("button"))tb.parentElement.classList.toggle("max")});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const top=Object.values(open).filter(w=>!w.hidden).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(!top)return;const lb=top.querySelector(".lb");if(lb)lb.remove();else closeApp(top.dataset.id)});
+document.addEventListener("keydown",e=>{if(!e.target.closest||!e.target.closest(".lb"))return;const lb=e.target.closest(".lb");if(e.key==="ArrowRight"||e.key==="ArrowLeft")showPhoto(lb.parentElement,(+lb.dataset.i+(e.key==="ArrowRight"?1:-1)+photos.length)%photos.length)});
+
+const clock=document.getElementById("clock");
+function tick(){const d=new Date();clock.textContent=(small()?"":d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+"  ")+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
+tick();setInterval(tick,30000);
+
+let hasCV=false;
+fetch("cv.pdf",{method:"HEAD"}).then(r=>{if(r.ok){hasCV=true;document.querySelectorAll(".cvbtn").forEach(b=>b.hidden=false)}}).catch(()=>{});
+
+const start=(location.hash||"").slice(1);
+openApp("about");if(start&&apps[start]&&start!=="about")openApp(start);
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(apps[h])openApp(h)});
+}
+</script>
 </body>
 </html>
