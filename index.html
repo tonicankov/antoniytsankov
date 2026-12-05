@@ -41,10 +41,10 @@ nav.top a:hover{background:var(--surface2)}
 
 .stage{position:relative;height:100vh;height:100dvh;overflow:hidden;background:var(--wall)}
 .cam{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
-.scene{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);display:block}
+.scene{position:absolute;left:50%;top:30%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-30%);display:block}
 body.inspecting .cam{transform:scale(1.7);filter:blur(3px) brightness(.85)}
 body.inspecting header,body.inspecting .hint{opacity:0;pointer-events:none}
-.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:400 13px/1 "JetBrains Mono",monospace;color:#F3EDE6;background:rgba(20,16,12,.55);padding:10px 14px;border-radius:999px;white-space:nowrap;transition:opacity .3s}
+.hint{position:fixed;left:50%;top:30px;transform:translateX(-50%);z-index:11;margin:0;font:400 13px/1 "JetBrains Mono",monospace;color:#F3EDE6;background:rgba(20,16,12,.55);padding:10px 14px;border-radius:999px;white-space:nowrap;transition:opacity .3s}
 .mlist{display:none}
 
 .scene text{font-family:"IBM Plex Sans",sans-serif}
@@ -210,6 +210,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
     <rect x="-80" y="574" width="1760" height="3" class="f-skirt-hi"/>
 
     <g class="par" data-depth="0.35">
+      <g transform="translate(-10 40)">
       <!-- wall clock (visitor's time) -->
       <g aria-hidden="true" filter="url(#fWall)">
         <circle cx="1446" cy="150" r="54" fill="#2B2F36"/>
@@ -225,6 +226,8 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
         <circle cx="1446" cy="150" r="4" fill="#D8452E"/>
       </g>
 
+      </g>
+      <g transform="translate(0 26)">
       <!-- shelf (decor) -->
       <g aria-hidden="true">
         <g filter="url(#fWall)"><rect x="1290" y="300" width="290" height="14" rx="2" class="f-shelf"/></g>
@@ -239,7 +242,9 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
           <path d="M1528 300 h30 l-4 -26 h-22z" fill="#C9C2B7"/><path d="M1543 274 q-12 -16 -4 -30 q6 12 4 30z M1543 274 q4 -20 16 -26 q-4 14 -16 26z M1543 274 q-16 -6 -22 -18 q14 2 22 18z" fill="#5F9168"/>
         </g>
       </g>
+      </g>
 
+      <g transform="translate(0 34)">
       <!-- corkboard: about -->
       <a class="obj" href="#about" aria-label="Corkboard: about me">
         <g class="body">
@@ -288,8 +293,8 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
           <rect x="489" y="282" width="6" height="12" rx="1" fill="#C8CED6" opacity=".9"/>
           <rect class="ring" x="134" y="86" width="412" height="308" rx="12"/>
         </g>
-        <g class="tag" transform="translate(279 44)"><rect width="122" height="38" rx="19"/><text x="61" y="25" text-anchor="middle">About me</text></g>
-      </a>
+        <g transform="translate(279 44)"><g class="tag"><rect width="122" height="38" rx="19"/><text x="61" y="25" text-anchor="middle">About me</text></g></g>
+      </a></g>
     </g>
 
     <!-- desk (moves more) -->
@@ -307,7 +312,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
       <rect x="270" y="852" width="120" height="9" rx="4.5" fill="url(#gMetal)" aria-hidden="true"/>
       <rect x="1210" y="852" width="120" height="9" rx="4.5" fill="url(#gMetal)" aria-hidden="true"/>
 
-<g transform="translate(44 0)">
+<g transform="translate(44 0) translate(118 704) scale(.86) translate(-118 -704)">
       <!-- plant (decor) -->
       <g aria-hidden="true">
         <ellipse cx="118" cy="706" rx="62" ry="10" fill="#000" opacity=".22" filter="url(#fBlur2)"/>
@@ -355,7 +360,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
           </g>
           <rect class="ring" x="594" y="94" width="652" height="432" rx="22"/>
         </g>
-        <g class="tag" transform="translate(858 52)"><rect width="124" height="38" rx="19"/><text x="62" y="25" text-anchor="middle">Projects</text></g>
+        <g transform="translate(858 52)"><g class="tag"><rect width="124" height="38" rx="19"/><text x="62" y="25" text-anchor="middle">Projects</text></g></g>
       </a>
 
       <!-- mug, keyboard, mouse (decor) -->
@@ -395,7 +400,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
           <path d="M430 718 l70 22" stroke="#1F2A44" stroke-width="5" stroke-linecap="round"/><path d="M496 739 l6 2" stroke="#C9CED5" stroke-width="5" stroke-linecap="round"/>
           <rect class="ring" x="222" y="682" width="308" height="84" rx="10"/>
         </g>
-        <g class="tag" transform="translate(316 640)"><rect width="128" height="38" rx="19"/><text x="64" y="25" text-anchor="middle">CV &amp; files</text></g>
+        <g transform="translate(316 640)"><g class="tag"><rect width="128" height="38" rx="19"/><text x="64" y="25" text-anchor="middle">CV &amp; files</text></g></g>
       </a></g>
 
       <!-- smartwatch: training (lying on the desk) -->
@@ -412,7 +417,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
           <rect x="1361" y="728" width="5" height="14" rx="2" fill="#4A515D"/>
           <rect class="ring" x="1252" y="700" width="160" height="76" rx="14"/>
         </g>
-        <g class="tag" transform="translate(1256 652)"><rect width="148" height="38" rx="19"/><text x="74" y="25" text-anchor="middle">Last workout</text></g>
+        <g transform="translate(1256 652)"><g class="tag"><rect width="148" height="38" rx="19"/><text x="74" y="25" text-anchor="middle">Last workout</text></g></g>
       </a></g>
 
       <!-- lamp: light / dark mode -->
