@@ -215,7 +215,19 @@ async function buildDesk() {
   mesh(rbox(DW, .045, DD, .006), M.desk, 0, TOP - .0225, -.03);
   // cabinet under the top
   const cabinetH = .27, cabFrontZ = .395;
-  mesh(rbox(DW - .02, cabinetH, .72, .003), M.deskSide, 0, TOP - .045 - cabinetH / 2, -.04);
+  // cabinet: solid body at the back, a front frame with real openings, and a dark cavity behind each drawer
+  const openings = [[-.86, .5, .13], [.1, .6, .08], [1.04, .5, .13]];
+  const cabTop = TOP - .045, cabBot = cabTop - cabinetH, frameZ = cabFrontZ - .0175, frameD = .035, cavD = .34;
+  mesh(rbox(DW - .02, cabinetH, .4, .003), M.deskSide, 0, cabTop - cabinetH / 2, -.2);
+  const rail = (x0, x1, y0, y1) => { if (x1 - x0 > .001 && y1 - y0 > .001) mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, frameD), M.deskSide, (x0 + x1) / 2, (y0 + y1) / 2, frameZ); };
+  const L = -(DW - .02) / 2, R = (DW - .02) / 2, oTop = cabTop - .012;
+  rail(L, R, oTop, cabTop);
+  const sorted = openings.map(([x, w, h]) => [x - w / 2, x + w / 2, oTop - h]).sort((a, b) => a[0] - b[0]);
+  let cx0 = L;
+  sorted.forEach(([x0, x1, yb]) => { rail(cx0, x0, cabBot, oTop); rail(x0, x1, cabBot, yb); cx0 = x1; });
+  rail(cx0, R, cabBot, oTop);
+  const cavityMat = std({ color: 0x1B130D, roughness: 1, side: THREE.BackSide });
+  openings.forEach(([x, w, h]) => mesh(new THREE.BoxGeometry(w, h, cavD), cavityMat, x, oTop - h / 2, frameZ + frameD / 2 - cavD / 2, scene, false));
   mesh(rbox(DW - .02, TOP - .045 - cabinetH, .7, .003), M.deskSide, 0, (TOP - .045 - cabinetH) / 2, -.05);
   mesh(new THREE.BoxGeometry(DW - .02, .004, .004), std({ color: 0x3A2A1E, roughness: .8 }), 0, TOP - .045 - cabinetH - .002, .31);
   // drawers
@@ -226,7 +238,7 @@ async function buildDesk() {
     mesh(rbox(w * .42, .012, .012, .005), M.alu, 0, 0, .03, g);
     [-1, 1].forEach(s => mesh(new THREE.CylinderGeometry(.005, .005, .016, 12).rotateX(Math.PI / 2), M.alu, s * w * .19, 0, .024, g));
     // drawer body (visible when pulled out)
-    const bodyD = .3, inner = std({ color: 0x5A4232, roughness: .9 });
+    const bodyD = .3, inner = std({ color: 0x6A4E3A, roughness: .85 });
     mesh(new THREE.BoxGeometry(w - .03, .008, bodyD), inner, 0, -h / 2 + .02, -bodyD / 2, g);
     [-1, 1].forEach(s => mesh(new THREE.BoxGeometry(.008, h - .04, bodyD), inner, s * (w / 2 - .02), -.008, -bodyD / 2, g));
     mesh(new THREE.BoxGeometry(w - .03, h - .04, .008), inner, 0, -.008, -bodyD, g);
@@ -242,9 +254,7 @@ async function buildDesk() {
     g.traverse(o => { if (o.isMesh) o.userData.drawer = d; });
     drawers.push(d);
   }
-  addDrawer(-.86, .5, .13, "[EASTER EGG 1]");
-  addDrawer(.1, .6, .08, "[EASTER EGG 2]");
-  addDrawer(1.04, .5, .13, "[EASTER EGG 3]");
+  openings.forEach(([x, w, h], i) => addDrawer(x, w, h, `[EASTER EGG ${i + 1}]`));
 
   /* ---------- interactive groups ---------- */
   const hits = [];
@@ -434,7 +444,7 @@ async function buildDesk() {
   const mouse = new THREE.Group(); mouse.position.set(.47, TOP + .004, .2); scene.add(mouse);
   const mouseGeo = new THREE.SphereGeometry(.03, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2); mouseGeo.scale(1, .55, 1.75);
   mesh(mouseGeo, phys({ color: 0xF1F3F5, roughness: .3, clearcoat: .6 }), 0, 0, 0, mouse);
-  mesh(new THREE.BoxGeometry(.0012, .002, .045), M.keycapDark, 0, .0165, -.02, mouse);
+  mesh(new THREE.BoxGeometry(.0012, .0012, .04), M.keycapDark, 0, .0159, -.022, mouse);
   // keyboard cable
   const cable = new THREE.CatmullRomCurve3([new THREE.Vector3(.06, TOP + .012, .11), new THREE.Vector3(.07, TOP + .006, .05), new THREE.Vector3(.12, TOP + .006, -.02), new THREE.Vector3(.1, TOP + .006, -.16)]);
   mesh(new THREE.TubeGeometry(cable, 40, .0025, 8), std({ color: 0xE5E7EA, roughness: .6 }));
@@ -460,8 +470,12 @@ async function buildDesk() {
     g.fillText(d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }), W / 2, 160);
     g.fillStyle = "#22262D"; rrect(g, 58, 196, 140, 14, 7); g.fill(); g.fillStyle = "#9BE15D"; rrect(g, 58, 196, 92, 14, 7); g.fill();
   });
-  mesh(rbox(.024, .005, .085, .0024), M.strap, 0, .0025, -.068, watch);
-  mesh(rbox(.024, .005, .095, .0024), M.strap, 0, .0025, .073, watch);
+  mesh(rbox(.024, .0045, .095, .0022), M.strap, 0, .0024, -.064, watch);
+  mesh(rbox(.024, .0045, .105, .0022), M.strap, 0, .0024, .069, watch);
+  [-1, 1].forEach(sg => {
+    const seg = mesh(rbox(.024, .0045, .022, .0022), M.strap, 0, .0062, sg * .029, watch); seg.rotation.x = sg * .35;
+    mesh(new THREE.BoxGeometry(.03, .005, .006), M.alu, 0, .0075, sg * .0255, watch);
+  });
   [0, 1, 2, 3].forEach(i => mesh(new THREE.CylinderGeometry(.0018, .0018, .0012, 10), M.black, 0, .0056, .09 + i * .011, watch, false));
   const buckle = mesh(new THREE.TorusGeometry(.012, .0016, 8, 4).rotateX(Math.PI / 2), M.steel, 0, .004, -.11, watch); buckle.rotation.y = Math.PI / 4; buckle.scale.set(1.2, 1, .8);
   mesh(rbox(.044, .012, .052, .009, 5), M.alu, 0, .008, 0, watch);
