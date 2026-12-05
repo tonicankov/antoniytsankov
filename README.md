@@ -1,7 +1,8 @@
 # antoniytsankov
 
-My personal site: a laptop desktop that opens on my About page. Close or shrink that window to look around the desktop (projects, notes, photos, training log, library).
+My personal site: a desk you can inspect. Click the monitor for projects, the corkboard for about me, the watch for my last workout and the folder for my CV and files. The desk lamp switches light and dark mode.
 
-One static `index.html` with no build step, so GitHub Pages serves it as is. Photos live in `img/` (`name.jpg` full size, `name_t.jpg` thumbnail).
+One static `index.html` with no build step, so GitHub Pages serves it as is. Placeholder text is in square brackets.
 
-To show a CV button, add `cv.pdf` to the repository root. The site detects it and shows the button automatically.
+- Projects: edit the `projects` array in the script at the bottom of `index.html`.
+- CV: add `cv.pdf` to the repository root; the folder links to it.
