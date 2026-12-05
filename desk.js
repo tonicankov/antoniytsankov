@@ -102,7 +102,7 @@ async function buildDesk() {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 30);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.15, 12);
 
   /* ---------- helpers ---------- */
   let seed = 7;
@@ -293,14 +293,14 @@ async function buildDesk() {
   mesh(rbox(MW, MH, .022, .012), M.aluDark, 0, SY, 0, monBody);
   mesh(rbox(MW * .6, MH * .55, .05, .03), M.alu, 0, SY - .02, -.03, monBody);
   const screenMat = phys({ color: 0x000000, emissive: 0xffffff, emissiveMap: screenTex, emissiveIntensity: 1, roughness: .12, clearcoat: 1, clearcoatRoughness: .05 });
-  const screen = mesh(new THREE.PlaneGeometry(screenW, screenH), screenMat, 0, SY + .006, .0115, monBody, false);
-  mesh(new THREE.CylinderGeometry(.004, .004, .002, 16).rotateX(Math.PI / 2), M.black, 0, SY + MH / 2 - .009, .0115, monBody);
+  const screen = mesh(new THREE.PlaneGeometry(screenW, screenH), screenMat, 0, SY + .006, .0128, monBody, false);
+  mesh(new THREE.CylinderGeometry(.004, .004, .002, 16).rotateX(Math.PI / 2), M.black, 0, SY + MH / 2 - .009, .0125, monBody);
   // stand
   mesh(rbox(.08, .3, .022, .008), M.alu, 0, TOP + .15, -.08, monBody).rotation.x = -.12;
   mesh(rbox(.3, .012, .22, .006), M.alu, 0, TOP + .006, -.07, monBody);
   // sticky note on bezel
   const todoTex = tex(256, 220, (g, W, H) => { g.fillStyle = "#F4DD7C"; g.fillRect(0, 0, W, H); g.fillStyle = "#14171C"; g.font = "600 36px 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif"; g.fillText("[to-do]", 22, 62); g.strokeStyle = "#C8AE4A"; g.lineWidth = 3; [110, 150, 190].forEach(y => { g.beginPath(); g.moveTo(22, y); g.lineTo(W - 30, y); g.stroke(); }); });
-  const todo = mesh(new THREE.PlaneGeometry(.07, .06), std({ map: todoTex, roughness: .9 }), -MW / 2 + .05, SY - MH / 2 + .02, .0125, monBody);
+  const todo = mesh(new THREE.PlaneGeometry(.07, .06), std({ map: todoTex, roughness: .9 }), -MW / 2 + .05, SY - MH / 2 + .02, .0145, monBody);
   todo.rotation.z = .12;
   interactive("projects", monBody, 0);
 
@@ -360,7 +360,7 @@ async function buildDesk() {
   });
   const cr = .11;
   mesh(new THREE.CylinderGeometry(cr + .012, cr + .012, .03, 64).rotateX(Math.PI / 2), M.aluDark, 0, 0, 0, clock);
-  mesh(new THREE.CircleGeometry(cr, 64), std({ map: faceTex, roughness: .7 }), 0, 0, .0152, clock, false).receiveShadow = true;
+  mesh(new THREE.CircleGeometry(cr, 64), std({ map: faceTex, roughness: .7 }), 0, 0, .0168, clock, false).receiveShadow = true;
   const glass = mesh(new THREE.CircleGeometry(cr, 64), phys({ color: 0xffffff, transparent: true, opacity: .08, roughness: 0, metalness: 0, clearcoat: 1 }), 0, 0, .026, clock, false);
   const hand = (len, w, mat, z) => { const p = new THREE.Group(); p.position.z = z; clock.add(p); const m = mesh(new THREE.BoxGeometry(w, len, .002), mat, 0, len / 2 - .012, 0, p); m.castShadow = true; return p; };
   const hH = hand(.06, .007, M.black, .018), mH = hand(.088, .0045, M.black, .02), sH = hand(.096, .0015, std({ color: 0xD8452E }), .022);
@@ -371,22 +371,21 @@ async function buildDesk() {
   mesh(rbox(.5, .024, .16, .004), M.shelf, 0, 0, .08, shelf);
   [-.2, .2].forEach(x => { mesh(new THREE.BoxGeometry(.012, .07, .006), M.aluDark, x, -.045, .004, shelf); mesh(new THREE.BoxGeometry(.012, .006, .12), M.aluDark, x, -.015, .06, shelf); });
   const books = [[.032, .235, 0x2E5E8C], [.024, .2, 0xC9583A], [.038, .25, 0x3C4350], [.02, .185, 0xD9B44A], [.026, .215, 0xE9E4DA], [.028, .222, 0x5B8F6A]];
-  const pages = std({ color: 0xF1EBDD, roughness: .9 }), band = std({ color: 0xE7D9A8, roughness: .5, metalness: .3 });
+  const decal = o => std({ ...o, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+  const band = decal({ color: 0xE7D9A8, roughness: .5, metalness: .3 });
   function book(w, h, c, d = .14) {
     const g = new THREE.Group(); shelf.add(g);
     const cover = phys({ color: c, roughness: .6, clearcoat: .15 });
     mesh(rbox(w, h, d, .0025), cover, 0, h / 2, 0, g);
-    mesh(new THREE.BoxGeometry(w - .004, h - .006, d - .006), pages, 0, h / 2, -.003, g);
-    mesh(rbox(w * .98, h - .004, .004, .0015), cover, 0, h / 2, d / 2 - .001, g);
-    [.12, .86].forEach(f => mesh(new THREE.PlaneGeometry(w * .8, .004), band, 0, h * f, d / 2 + .0012, g, false));
-    mesh(new THREE.PlaneGeometry(w * .6, h * .32), std({ color: new THREE.Color(c).multiplyScalar(.75), roughness: .7 }), 0, h * .5, d / 2 + .0011, g, false);
+    [.12, .86].forEach(f => mesh(new THREE.PlaneGeometry(w * .8, .004), band, 0, h * f, d / 2 + .002, g, false));
+    mesh(new THREE.PlaneGeometry(w * .6, h * .32), decal({ color: new THREE.Color(c).multiplyScalar(.75), roughness: .7 }), 0, h * .5, d / 2 + .002, g, false);
     return g;
   }
   let bx = -.225;
   books.slice(0, 5).forEach(([w, h, c]) => { const g = book(w, h, c); g.position.set(bx + w / 2, .012, .08); bx += w + .002; });
   {
     const [w, h, c] = books[5], th = .2, g = book(w, h, c);
-    const px = bx + w * Math.cos(th) + h * Math.sin(th);
+    const px = bx + .003 + w * Math.cos(th) + h * Math.sin(th);
     g.rotation.z = th;
     // pivot about bottom-right corner: corner at local (w/2, 0) must sit at (px, 0)
     g.position.x = px - (w / 2) * Math.cos(th);
@@ -449,7 +448,7 @@ async function buildDesk() {
   mesh(new THREE.BoxGeometry(.226, .003, .3), M.manila, 0, .0215, .006, folder);
   mesh(rbox(.07, .003, .02, .002), M.manila, -.06, .0215, -.158, folder);
   const labelTex = tex(400, 110, (g, W, H) => { g.fillStyle = "#FBF6EA"; g.fillRect(0, 0, W, H); g.fillStyle = "#5A4724"; g.font = "600 38px 'JetBrains Mono', Menlo, Consolas, monospace"; g.fillText("CV + FILES", 28, 70); });
-  mesh(new THREE.PlaneGeometry(.09, .025).rotateX(-Math.PI / 2), std({ map: labelTex, roughness: .9 }), -.04, .0232, .1, folder, false);
+  mesh(new THREE.PlaneGeometry(.09, .025).rotateX(-Math.PI / 2), std({ map: labelTex, roughness: .9, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), -.04, .0245, .1, folder, false);
   const pen = mesh(new THREE.CylinderGeometry(.0045, .0045, .14, 20).rotateZ(Math.PI / 2), phys({ color: 0x1F2A44, roughness: .25, clearcoat: .8 }), .03, .0275, .02, folder); pen.rotation.y = .7;
   interactive("files", folder);
 
@@ -467,7 +466,7 @@ async function buildDesk() {
   const buckle = mesh(new THREE.TorusGeometry(.012, .0016, 8, 4).rotateX(Math.PI / 2), M.steel, 0, .004, -.11, watch); buckle.rotation.y = Math.PI / 4; buckle.scale.set(1.2, 1, .8);
   mesh(rbox(.044, .012, .052, .009, 5), M.alu, 0, .008, 0, watch);
   mesh(rbox(.039, .002, .047, .0075, 4), M.black, 0, .0142, 0, watch);
-  mesh(new THREE.PlaneGeometry(.031, .037).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: timeTex, toneMapped: false }), 0, .0154, 0, watch, false);
+  mesh(new THREE.PlaneGeometry(.031, .037).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: timeTex, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), 0, .016, 0, watch, false);
   mesh(new THREE.CylinderGeometry(.0035, .0035, .005, 16).rotateZ(Math.PI / 2), M.steel, .0245, .008, -.006, watch);
   interactive("training", watch, .01);
 
