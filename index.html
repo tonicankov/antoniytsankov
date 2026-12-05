@@ -10,44 +10,43 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --wall:#D6DCE2;--wall2:#CBD2D9;--desk-top:#9A7252;--desk-front:#6E4F38;--desk-edge:#B48867;
-  --cork:#C9A27A;--cork-dot:#B88E66;--frame:#7A5A40;--paper:#FBFBF9;--manila:#E4C37E;--manila-dark:#CFA95E;
+  --wall:#D6DCE2;--wall2:#CBD2D9;--wall-line:#CDD4DB;--desk-top:#9A7252;--desk-grain:#8E694B;--desk-front:#6E4F38;--desk-edge:#B48867;--drawer:#62462F;
+  --cork:#C9A27A;--cork-dot:#B88E66;--frame:#7A5A40;--paper:#FBFBF9;--manila:#E4C37E;--manila-dark:#CFA95E;--shelf:#8A6446;
   --ink:#14171C;--sub:#4A525E;--line:#D8DDE3;--surface:#FFFFFF;--surface2:#F2F4F6;
-  --accent:#2457E6;--accent-ink:#FFFFFF;--screen:#0F1319;--screen-ui:#1C2330;--glow:transparent;
-  --overlay:rgba(16,20,26,.55);--shadow:0 30px 80px rgba(10,14,20,.35);
+  --accent:#2457E6;--accent-ink:#FFFFFF;--screen:#0F1319;--screen-ui:#1A212D;--glow:transparent;
+  --overlay:rgba(16,20,26,.55);--shadow:0 30px 80px rgba(10,14,20,.35);--floor-shadow:rgba(40,25,10,.18)
 }
 [data-theme="dark"]{
-  --wall:#1B2029;--wall2:#171B23;--desk-top:#4A3727;--desk-front:#33261B;--desk-edge:#5C4532;
-  --cork:#6E5841;--cork-dot:#5F4B37;--frame:#3E2E21;--paper:#E9EAE6;--manila:#A88D57;--manila-dark:#917748;
+  --wall:#1B2029;--wall2:#171B23;--wall-line:#202631;--desk-top:#4A3727;--desk-grain:#43311F;--desk-front:#33261B;--desk-edge:#5C4532;--drawer:#2C2117;
+  --cork:#6E5841;--cork-dot:#5F4B37;--frame:#3E2E21;--paper:#E6E7E2;--manila:#A88D57;--manila-dark:#917748;--shelf:#4A3727;
   --ink:#EEF1F5;--sub:#A9B2BF;--line:#2C333F;--surface:#151A22;--surface2:#1D2430;
-  --accent:#7FA2FF;--accent-ink:#0B1020;--glow:rgba(255,214,150,.22);--overlay:rgba(0,0,0,.6)
+  --accent:#7FA2FF;--accent-ink:#0B1020;--glow:rgba(255,214,150,.20);--overlay:rgba(0,0,0,.6);--floor-shadow:rgba(0,0,0,.3)
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--wall);-webkit-font-smoothing:antialiased;transition:background .4s}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;z-index:50}
-.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Header */
-header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,40px);pointer-events:none}
+header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,40px);pointer-events:none;transition:opacity .3s}
 header>*{pointer-events:auto}
 .brand{font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.brand span{display:block;font:400 12px/1.4 "JetBrains Mono",monospace;color:var(--sub);letter-spacing:0}
-nav.top{display:flex;gap:4px;background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(8px);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.brand span{display:block;font:400 12px/1.4 "JetBrains Mono",monospace;color:var(--sub)}
+nav.top{display:flex;gap:4px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(8px);padding:4px;border-radius:999px;border:1px solid var(--line)}
 nav.top a{color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;transition:background .2s}
 nav.top a:hover{background:var(--surface2)}
 
-/* Stage */
 .stage{position:relative;height:100vh;height:100dvh;overflow:hidden;background:var(--wall)}
 .cam{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
 .scene{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);display:block}
 body.inspecting .cam{transform:scale(1.7);filter:blur(3px) brightness(.85)}
-.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:400 13px/1 "JetBrains Mono",monospace;color:#F3EDE6;background:rgba(20,16,12,.55);padding:10px 14px;border-radius:999px;white-space:nowrap}
+body.inspecting header,body.inspecting .hint{opacity:0;pointer-events:none}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:400 13px/1 "JetBrains Mono",monospace;color:#F3EDE6;background:rgba(20,16,12,.55);padding:10px 14px;border-radius:999px;white-space:nowrap;transition:opacity .3s}
 .mlist{display:none}
 
-/* Scene objects */
+.scene text{font-family:"IBM Plex Sans",sans-serif}
+.scene .mono{font-family:"JetBrains Mono",monospace}
 .obj{cursor:pointer;outline:none}
 .obj .body{transition:transform .25s ease;transform-box:fill-box;transform-origin:center bottom}
 .obj:hover .body,.obj:focus-visible .body{transform:translateY(-6px)}
@@ -56,75 +55,69 @@ body.inspecting .cam{transform:scale(1.7);filter:blur(3px) brightness(.85)}
 .tag{opacity:0;transition:opacity .2s,transform .2s;transform:translateY(6px)}
 .obj:hover .tag,.obj:focus-visible .tag{opacity:1;transform:none}
 .tag rect{fill:var(--ink)}
-.tag text{fill:var(--surface);font:600 20px "IBM Plex Sans",sans-serif}
-@media (hover:none){.tag{opacity:1;transform:none}}
+.tag text{fill:var(--surface);font:600 18px "IBM Plex Sans",sans-serif}
+@media (hover:none){.tag{display:none}}
 .lampglow{fill:var(--glow);transition:fill .4s}
-.wall{fill:var(--wall)}.wall2{fill:var(--wall2)}.deskt{fill:var(--desk-top)}.deskf{fill:var(--desk-front)}.deske{fill:var(--desk-edge)}
-.cork{fill:var(--cork)}.frame{fill:var(--frame)}.paper{fill:var(--paper)}.manila{fill:var(--manila)}.manila2{fill:var(--manila-dark)}
+.f-wall{fill:var(--wall)}.f-wall2{fill:var(--wall2)}.f-wline{stroke:var(--wall-line)}.f-dt{fill:var(--desk-top)}.f-grain{stroke:var(--desk-grain)}.f-df{fill:var(--desk-front)}.f-de{fill:var(--desk-edge)}.f-drawer{stroke:var(--drawer)}
+.f-cork{fill:var(--cork)}.f-frame{fill:var(--frame)}.f-manila{fill:var(--manila)}.f-manila2{fill:var(--manila-dark)}.f-shelf{fill:var(--shelf)}.f-shadow{fill:var(--floor-shadow)}
 
-/* Narrow / portrait: scene on top, list below */
 @media (max-aspect-ratio:13/10){
   .stage{height:auto;overflow:visible;padding-top:84px}
   .cam{position:relative}
   .scene{position:static;transform:none;width:100%;height:auto}
   .hint{display:none}
   .mlist{display:grid;gap:10px;padding:20px clamp(16px,4vw,40px) 40px;list-style:none;margin:0}
-  .mlist a{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600}
-  .mlist a span{font:400 13px "JetBrains Mono",monospace;color:var(--sub)}
+  .mlist a{display:flex;flex-direction:column;gap:4px;min-height:56px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600}
+  .mlist small{font:400 14px "IBM Plex Sans",sans-serif;color:var(--sub)}
   nav.top{display:none}
   body.inspecting .cam{transform:none;filter:none}
 }
 
-/* Inspect dialog */
 dialog{border:0;padding:0;background:transparent;max-width:min(1040px,94vw);width:100%;max-height:92vh;color:var(--ink);overflow:visible}
 dialog:focus{outline:none}
-body.inspecting header,body.inspecting .hint{opacity:0;pointer-events:none}
-header,.hint{transition:opacity .3s}
 dialog::backdrop{background:var(--overlay)}
 dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
-.close{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2;min-width:44px;min-height:44px;border-radius:999px;border:0;background:var(--surface);color:var(--ink);font:600 14px "IBM Plex Sans",sans-serif;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.view{display:none}.view.on{display:block}
-.ph{color:var(--sub);font-style:normal}
-.mono{font-family:"JetBrains Mono",monospace}
+.close{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2;min-height:44px;border-radius:999px;border:0;background:var(--surface);color:var(--ink);font:600 14px "IBM Plex Sans",sans-serif;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ph{color:var(--sub)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
 
-/* Monitor view */
 .monitor{background:#121418;border-radius:22px;padding:16px 16px 34px;box-shadow:var(--shadow);position:relative}
 .monitor::after{content:"";position:absolute;left:50%;bottom:12px;width:44px;height:6px;border-radius:3px;background:#2A2E36;transform:translateX(-50%)}
-.screen{background:var(--surface);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:260px 1fr;min-height:min(560px,70vh);max-height:72vh}
+.screen{background:var(--surface);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:260px 1fr;grid-template-rows:auto 1fr;min-height:min(560px,70vh);max-height:76vh}
 .bar{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface2);font:400 13px "JetBrains Mono",monospace;color:var(--sub)}
 .bar i{width:11px;height:11px;border-radius:50%;background:#C9CED6;display:inline-block}
 .plist{border-right:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
 .plist button{all:unset;cursor:pointer;display:block;padding:12px 14px;border-radius:10px;min-height:44px;box-sizing:border-box}
 .plist button:hover{background:var(--surface2)}
+.plist button:focus-visible{outline:2px solid var(--accent)}
 .plist button[aria-current="true"]{background:var(--surface2);box-shadow:inset 3px 0 0 var(--accent)}
 .plist b{display:block;font-size:15px}
 .plist small{color:var(--sub);font-size:13px}
 .pdetail{padding:28px 32px;overflow:auto;display:flex;flex-direction:column;gap:18px}
 .pdetail h2{margin:0;font-size:30px;letter-spacing:-.02em}
+.pdetail p{margin:0;line-height:1.6}
 .shot{height:clamp(140px,28vh,260px);flex-shrink:0;border-radius:12px;background:repeating-linear-gradient(135deg,var(--surface2) 0 14px,var(--surface) 14px 28px);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub);font:400 13px "JetBrains Mono",monospace}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips span{font:400 12px "JetBrains Mono",monospace;padding:6px 10px;border-radius:999px;background:var(--surface2);color:var(--sub)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
 
-/* Corkboard view */
 .board{background-color:var(--cork);background-image:radial-gradient(var(--cork-dot) 1.2px,transparent 1.4px);background-size:14px 14px;border:18px solid var(--frame);border-radius:10px;box-shadow:var(--shadow);padding:clamp(28px,4vw,52px);display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;align-items:center;justify-content:center;max-height:84vh;overflow:auto}
 .board .col{display:flex;flex-direction:column;gap:36px;align-items:flex-start;width:min(380px,100%)}
 .pin{position:absolute;top:-9px;left:50%;width:16px;height:16px;border-radius:50%;background:#D8452E;box-shadow:0 2px 3px rgba(0,0,0,.35);transform:translateX(-50%)}
-.idcard{position:relative;width:260px;background:var(--paper);color:#14171C;border-radius:14px;padding:22px;box-shadow:0 10px 22px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.idcard{position:relative;width:260px;background:#FBFBF9;color:#14171C;border-radius:14px;padding:22px;box-shadow:0 10px 22px rgba(0,0,0,.25);transform:rotate(-2deg)}
 .idcard .top{font:600 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:#4A525E;display:flex;justify-content:space-between}
 .photo{margin:16px 0;aspect-ratio:4/5;border-radius:10px;background:#DCE1E6;border:2px dashed #9AA3AE;display:flex;align-items:center;justify-content:center;font:400 13px "JetBrains Mono",monospace;color:#4A525E}
-.idcard h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.idcard h2{margin:0;font-size:22px}
 .idcard p{margin:4px 0 0;color:#4A525E;font-size:14px}
-.note{position:relative;width:min(380px,100%);background:var(--paper);color:#14171C;padding:28px 26px;box-shadow:0 10px 22px rgba(0,0,0,.25);transform:rotate(1.5deg);background-image:repeating-linear-gradient(transparent 0 27px,#DCE5EE 27px 28px);background-position:0 52px}
-.note h3{margin:0 0 12px;font-size:13px;font-family:"JetBrains Mono",monospace;letter-spacing:.12em;color:#4A525E}
-.note p{margin:0;font-size:16px;line-height:28px}
-.links{position:relative;width:220px;margin-left:40px;background:#F4DD7C;color:#14171C;padding:22px 20px;box-shadow:0 10px 22px rgba(0,0,0,.25);transform:rotate(-3deg);display:flex;flex-direction:column;gap:4px}
+.note{position:relative;width:100%;background:#FBFBF9;color:#14171C;padding:28px 26px;box-shadow:0 10px 22px rgba(0,0,0,.25);transform:rotate(1.5deg);background-image:repeating-linear-gradient(transparent 0 27px,#DCE5EE 27px 28px);background-position:0 52px}
+.note h3{margin:0 0 12px;font:600 13px "JetBrains Mono",monospace;letter-spacing:.12em;color:#4A525E}
+.note p{margin:0;font-size:16px;line-height:28px;color:#3A414B}
+.links{position:relative;width:230px;margin-left:40px;background:#F4DD7C;color:#14171C;padding:22px 20px;box-shadow:0 10px 22px rgba(0,0,0,.25);transform:rotate(-3deg);display:flex;flex-direction:column;gap:2px}
+.links h3{margin:0 0 6px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em}
 .links a{color:#14171C;font-weight:600;min-height:40px;display:flex;align-items:center}
 
-/* Watch view */
 .watchwrap{display:flex;flex-direction:column;align-items:center}
 .strap{width:min(230px,56vw);height:70px;background:#2A2F38;border-radius:18px 18px 0 0}
 .strap.b{border-radius:0 0 18px 18px}
@@ -132,27 +125,26 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 .watch::after{content:"";position:absolute;right:-9px;top:34%;width:10px;height:56px;border-radius:4px;background:#2F343C}
 .face{background:#000;border-radius:56px;color:#F2F4F7;padding:34px 30px;display:flex;flex-direction:column;gap:16px}
 .face .lab{font:600 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:#9BE15D}
-.face h2{margin:0;font-size:28px;letter-spacing:-.01em}
+.face h2{margin:0;font-size:28px}
 .face .when{color:#AAB2BD;font-size:14px;margin-top:-10px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stats div{background:#15181D;border-radius:14px;padding:12px}
 .stats b{display:block;font-size:18px}
 .stats small{color:#AAB2BD;font-size:12px}
 .ex{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
-.ex li{display:flex;justify-content:space-between;border-bottom:1px solid #22262D;padding-bottom:8px;color:#D5DAE1}
+.ex li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #22262D;padding-bottom:8px;color:#D5DAE1}
 .ex li span{color:#AAB2BD;font-family:"JetBrains Mono",monospace;font-size:13px}
 .face .src{font:400 12px "JetBrains Mono",monospace;color:#8A929D}
 
-/* Folder view */
-.folder{position:relative;background:var(--manila);border-radius:6px 16px 16px 16px;box-shadow:var(--shadow);padding:clamp(24px,4vw,44px);padding-top:56px}
+.folder{position:relative;background:var(--manila);border-radius:6px 16px 16px 16px;box-shadow:var(--shadow);padding:clamp(24px,4vw,44px);padding-top:56px;margin-top:34px}
 .folder .tab{position:absolute;top:-34px;left:0;background:var(--manila);padding:10px 24px 8px;border-radius:12px 12px 0 0;font:600 13px "JetBrains Mono",monospace;letter-spacing:.1em;color:#3D3220}
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.doc{background:var(--paper);color:#14171C;border-radius:6px;padding:22px;min-height:250px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 18px rgba(60,40,10,.2)}
+.doc{background:#FBFBF9;color:#14171C;border-radius:6px;padding:22px;min-height:250px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 18px rgba(60,40,10,.2)}
 .doc .type{font:600 11px "JetBrains Mono",monospace;letter-spacing:.12em;color:#8A5A12}
 .doc h3{margin:0;font-size:20px}
 .doc p{margin:0;color:#4A525E;font-size:14px;line-height:1.5}
 .doc .lines{flex:1;background:repeating-linear-gradient(transparent 0 13px,#E3E6EA 13px 15px);border-radius:2px;min-height:60px}
-.doc .btn{align-self:flex-start;background:#14171C;color:#fff;border-color:#14171C}
+.doc .btn{background:#14171C;color:#fff;border-color:#14171C}
 .doc .btn.ghost{background:transparent;color:#14171C;border-color:#C5CBD3}
 
 @media (max-width:720px){
@@ -163,7 +155,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   .plist button{min-width:160px}
   .pdetail{padding:20px}
   .board{border-width:12px;max-height:none}
-  .idcard,.note,.links{transform:none}
+  .idcard,.note,.links{transform:none}.links{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -172,7 +164,6 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 </style>
 </head>
 <body>
-<a class="skip" href="#mlist">Skip to sections</a>
 <header>
   <a class="brand" href="#">Antoniy Tsankov<span>software engineer</span></a>
   <nav class="top" aria-label="Sections">
@@ -185,100 +176,181 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   <svg class="scene" viewBox="0 0 1600 900" role="group" aria-label="A desk. Choose an object to look at it.">
     <defs>
       <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="var(--cork-dot)"/><circle cx="9" cy="9" r="1.1" fill="var(--cork-dot)"/></pattern>
+      <clipPath id="screenClip"><rect x="684" y="146" width="472" height="306" rx="6"/></clipPath>
     </defs>
-    <!-- room -->
-    <rect class="wall" width="1600" height="610"/>
-    <rect class="wall2" y="560" width="1600" height="50"/>
-    <path class="lampglow" d="M1338 392 L1010 712 L1600 712 L1600 560 Z"/>
-    <!-- desk -->
-    <polygon class="deskt" points="40,600 1560,600 1600,712 0,712"/>
-    <rect class="deske" y="712" width="1600" height="14"/>
-    <rect class="deskf" y="726" width="1600" height="174"/>
+
+    <rect class="f-wall" width="1600" height="610"/>
+    <g class="f-wline" stroke-width="2" aria-hidden="true"><line x1="0" y1="520" x2="1600" y2="520"/></g>
+    <rect class="f-wall2" y="560" width="1600" height="50"/>
+
+    <!-- wall clock (visitor's time) -->
+    <g aria-hidden="true">
+      <circle cx="1470" cy="168" r="50" fill="#FBFBF9" stroke="#2B2F36" stroke-width="6"/>
+      <g stroke="#9AA3AE" stroke-width="3" stroke-linecap="round">
+        <line x1="1470" y1="126" x2="1470" y2="134"/><line x1="1470" y1="202" x2="1470" y2="210"/><line x1="1428" y1="168" x2="1436" y2="168"/><line x1="1504" y1="168" x2="1512" y2="168"/>
+      </g>
+      <line id="hHand" x1="1470" y1="168" x2="1470" y2="142" stroke="#14171C" stroke-width="5" stroke-linecap="round"/>
+      <line id="mHand" x1="1470" y1="168" x2="1470" y2="130" stroke="#14171C" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="1470" cy="168" r="4" fill="#D8452E"/>
+    </g>
+
+    <!-- shelf (decor) -->
+    <g aria-hidden="true">
+      <rect class="f-shelf" x="1300" y="290" width="260" height="12" rx="2"/>
+      <rect x="1318" y="220" width="20" height="70" rx="2" fill="#2E5E8C"/>
+      <rect x="1340" y="230" width="16" height="60" rx="2" fill="#C9583A"/>
+      <rect x="1358" y="214" width="22" height="76" rx="2" fill="#3C4350"/>
+      <rect x="1382" y="234" width="14" height="56" rx="2" fill="#D9B44A"/>
+      <rect x="1398" y="226" width="18" height="64" rx="2" fill="#5B8F6A" transform="rotate(8 1407 290)"/>
+      <rect x="1470" y="256" width="60" height="34" rx="6" fill="#2B2F36"/>
+      <circle cx="1500" cy="273" r="10" fill="#4A515D"/><circle cx="1500" cy="273" r="4" fill="#2B2F36"/>
+    </g>
 
     <!-- plant (decor) -->
     <g aria-hidden="true">
-      <path d="M140 520 q-40 -70 -10 -150 q20 60 18 150z" fill="#4E7D5B"/>
-      <path d="M150 520 q10 -90 60 -140 q-10 80 -42 140z" fill="#5F9168"/>
-      <path d="M146 520 q-70 -40 -90 -100 q60 20 96 100z" fill="#3F6A4B"/>
-      <path d="M112 520 h76 l-10 90 h-56z" fill="#D9D3CA"/>
+      <path d="M118 470 q-40 -80 -8 -170 q22 70 20 170z" fill="#4E7D5B"/>
+      <path d="M130 470 q10 -100 66 -156 q-10 90 -48 156z" fill="#5F9168"/>
+      <path d="M126 470 q-76 -46 -98 -112 q66 22 106 112z" fill="#3F6A4B"/>
+      <path d="M134 470 q40 -60 100 -70 q-40 40 -88 72z" fill="#4E7D5B"/>
+      <path d="M86 470 h92 l-12 110 h-68z" fill="#D9D3CA"/><rect x="82" y="466" width="100" height="14" rx="4" fill="#E7E2DA"/>
     </g>
+
+    <path class="lampglow" d="M1430 420 L1080 712 L1600 712 L1600 600 Z"/>
+
+    <!-- desk -->
+    <polygon class="f-dt" points="40,600 1560,600 1600,712 0,712"/>
+    <g class="f-grain" stroke-width="1.5" fill="none" aria-hidden="true">
+      <path d="M60 622 C400 616 700 628 1546 620"/><path d="M40 650 C500 642 900 658 1570 648"/><path d="M20 682 C420 676 1000 690 1585 680"/>
+    </g>
+    <rect class="f-de" y="712" width="1600" height="14"/>
+    <rect class="f-df" y="726" width="1600" height="174"/>
+    <g class="f-drawer" stroke-width="3" fill="none" aria-hidden="true"><rect x="120" y="752" width="420" height="120" rx="6"/><rect x="1060" y="752" width="420" height="120" rx="6"/></g>
+    <rect x="270" y="804" width="120" height="10" rx="5" class="f-de" aria-hidden="true"/>
+    <rect x="1210" y="804" width="120" height="10" rx="5" class="f-de" aria-hidden="true"/>
 
     <!-- corkboard: about -->
     <a class="obj" href="#about" aria-label="Corkboard: about me">
       <g class="body">
-        <rect class="frame" x="250" y="140" width="420" height="300" rx="8"/>
-        <rect class="cork" x="266" y="156" width="388" height="268" rx="3"/>
-        <rect x="266" y="156" width="388" height="268" fill="url(#dots)" opacity=".7"/>
-        <g transform="rotate(-3 350 290)"><rect class="paper" x="296" y="190" width="120" height="170" rx="8"/><rect x="310" y="210" width="92" height="84" rx="5" fill="#C8CED6"/><rect x="310" y="306" width="74" height="9" rx="4" fill="#5B6470"/><rect x="310" y="322" width="56" height="7" rx="3.5" fill="#A2AAB5"/><circle cx="356" cy="196" r="7" fill="#D8452E"/></g>
-        <g transform="rotate(2 530 250)"><rect class="paper" x="450" y="196" width="168" height="112"/><rect x="466" y="222" width="130" height="6" rx="3" fill="#B9C3CE"/><rect x="466" y="240" width="118" height="6" rx="3" fill="#B9C3CE"/><rect x="466" y="258" width="124" height="6" rx="3" fill="#B9C3CE"/><rect x="466" y="276" width="80" height="6" rx="3" fill="#B9C3CE"/><circle cx="534" cy="202" r="7" fill="#2F6BDF"/></g>
-        <g transform="rotate(-5 520 370)"><rect x="474" y="328" width="96" height="84" fill="#F4DD7C"/><rect x="488" y="350" width="62" height="6" rx="3" fill="#C8AE4A"/><rect x="488" y="366" width="50" height="6" rx="3" fill="#C8AE4A"/><circle cx="522" cy="334" r="6" fill="#3E9A5A"/></g>
-        <rect class="ring" x="244" y="134" width="432" height="312" rx="12"/>
+        <rect class="f-frame" x="196" y="110" width="440" height="370" rx="8"/>
+        <rect class="f-cork" x="212" y="126" width="408" height="338" rx="3"/>
+        <rect x="212" y="126" width="408" height="338" fill="url(#dots)" opacity=".7"/>
+        <g transform="rotate(-2.5 305 260)">
+          <rect x="236" y="150" width="140" height="214" rx="10" fill="#FBFBF9"/>
+          <text x="248" y="172" class="mono" font-size="9" font-weight="600" fill="#4A525E" letter-spacing="1.5">ID</text>
+          <text id="s-idno" x="364" y="172" class="mono" font-size="9" font-weight="600" fill="#4A525E" text-anchor="end"></text>
+          <rect x="248" y="182" width="116" height="110" rx="6" fill="#DCE1E6" stroke="#9AA3AE" stroke-dasharray="4 3"/>
+          <text x="306" y="241" class="mono" font-size="10" fill="#4A525E" text-anchor="middle">[ID photo]</text>
+          <text id="s-name" x="248" y="314" font-size="14" font-weight="700" fill="#14171C"></text>
+          <text id="s-role" x="248" y="332" font-size="11" fill="#4A525E"></text>
+          <circle cx="306" cy="156" r="7" fill="#D8452E"/>
+        </g>
+        <g transform="rotate(1.5 500 230)">
+          <rect x="396" y="148" width="204" height="168" fill="#FBFBF9"/>
+          <g stroke="#DCE5EE" stroke-width="1"><line x1="396" y1="196" x2="600" y2="196"/><line x1="396" y1="217" x2="600" y2="217"/><line x1="396" y1="238" x2="600" y2="238"/><line x1="396" y1="259" x2="600" y2="259"/><line x1="396" y1="280" x2="600" y2="280"/><line x1="396" y1="301" x2="600" y2="301"/></g>
+          <text x="410" y="176" class="mono" font-size="10" font-weight="600" fill="#4A525E" letter-spacing="1.5">ABOUT</text>
+          <text id="s-about" x="410" y="212" font-size="12.5" fill="#3A414B"></text>
+          <circle cx="498" cy="154" r="7" fill="#2F6BDF"/>
+        </g>
+        <g transform="rotate(-4 470 395)">
+          <rect x="404" y="336" width="140" height="112" fill="#F4DD7C"/>
+          <text x="416" y="358" class="mono" font-size="9.5" font-weight="600" fill="#14171C" letter-spacing="1.2">SAY HI</text>
+          <text id="s-email" x="416" y="382" font-size="11" font-weight="600" fill="#14171C"></text>
+          <text x="416" y="404" font-size="11" font-weight="600" fill="#14171C">GitHub</text>
+          <text x="416" y="424" font-size="11" font-weight="600" fill="#14171C">LinkedIn</text>
+          <circle cx="474" cy="342" r="6" fill="#3E9A5A"/>
+        </g>
+        <g transform="rotate(5 588 400)">
+          <rect x="556" y="350" width="64" height="78" fill="#FBFBF9"/>
+          <rect x="562" y="356" width="52" height="52" fill="#C8CED6"/>
+          <text x="588" y="386" class="mono" font-size="8" fill="#4A525E" text-anchor="middle">[photo]</text>
+        </g>
+        <rect class="ring" x="190" y="104" width="452" height="382" rx="12"/>
       </g>
-      <g class="tag" transform="translate(400 96)"><rect width="122" height="40" rx="20"/><text x="61" y="27" text-anchor="middle">About me</text></g>
+      <g class="tag" transform="translate(355 66)"><rect width="122" height="38" rx="19"/><text x="61" y="25" text-anchor="middle">About me</text></g>
     </a>
 
     <!-- monitor: projects -->
     <a class="obj" href="#projects" aria-label="Monitor: projects">
       <g class="body">
-        <rect x="895" y="500" width="50" height="96" fill="#2A2E35"/>
-        <rect x="830" y="590" width="180" height="18" rx="9" fill="#23262C"/>
-        <rect x="690" y="150" width="460" height="356" rx="16" fill="#121418"/>
-        <rect x="704" y="164" width="432" height="300" rx="6" fill="var(--screen)"/>
-        <rect x="704" y="164" width="432" height="26" rx="6" fill="var(--screen-ui)"/>
-        <circle cx="720" cy="177" r="4" fill="#59616E"/><circle cx="734" cy="177" r="4" fill="#59616E"/><circle cx="748" cy="177" r="4" fill="#59616E"/>
-        <rect x="720" y="206" width="120" height="242" rx="6" fill="var(--screen-ui)"/>
-        <rect x="732" y="222" width="96" height="10" rx="5" fill="#3B82F6"/><rect x="732" y="246" width="80" height="8" rx="4" fill="#4A5363"/><rect x="732" y="266" width="88" height="8" rx="4" fill="#4A5363"/>
-        <rect x="856" y="206" width="264" height="132" rx="6" fill="#1E2A3D"/>
-        <rect x="856" y="350" width="126" height="98" rx="6" fill="var(--screen-ui)"/><rect x="994" y="350" width="126" height="98" rx="6" fill="var(--screen-ui)"/>
-        <rect x="874" y="226" width="140" height="12" rx="6" fill="#DCE3EC"/><rect x="874" y="248" width="200" height="8" rx="4" fill="#6B7585"/><rect x="874" y="264" width="170" height="8" rx="4" fill="#6B7585"/>
-        <rect x="890" y="478" width="60" height="8" rx="4" fill="#2A2E35"/>
-        <rect class="ring" x="684" y="144" width="472" height="368" rx="20"/>
+        <rect class="f-shadow" x="830" y="598" width="180" height="10" rx="5"/>
+        <path d="M892 486 h56 l10 104 h-76z" fill="#2A2E35"/>
+        <rect x="826" y="586" width="188" height="16" rx="8" fill="#23262C"/>
+        <rect x="670" y="120" width="500" height="372" rx="16" fill="#121418"/>
+        <circle cx="920" cy="132" r="3" fill="#2C3038"/>
+        <rect x="684" y="146" width="472" height="306" rx="6" fill="var(--screen)"/>
+        <g clip-path="url(#screenClip)">
+          <rect x="684" y="146" width="472" height="26" fill="var(--screen-ui)"/>
+          <circle cx="698" cy="159" r="4" fill="#59616E"/><circle cx="711" cy="159" r="4" fill="#59616E"/><circle cx="724" cy="159" r="4" fill="#59616E"/>
+          <text x="742" y="163" class="mono" font-size="11" fill="#8A94A6">~/projects</text>
+          <text x="700" y="198" class="mono" font-size="10" font-weight="600" fill="#8A94A6" letter-spacing="1.5">PROJECTS</text>
+          <g id="s-plist"></g>
+          <rect x="912" y="184" width="230" height="120" rx="6" fill="#1E2A3D"/>
+          <text x="1027" y="249" class="mono" font-size="10" fill="#6B7A92" text-anchor="middle">[Screenshot]</text>
+          <text id="s-pname" x="912" y="328" font-size="16" font-weight="700" fill="#EEF1F5"></text>
+          <text id="s-pbody" x="912" y="350" font-size="11.5" fill="#A9B2BF"></text>
+          <g id="s-pchips"></g>
+        </g>
+        <rect class="ring" x="664" y="114" width="512" height="384" rx="20"/>
       </g>
-      <g class="tag" transform="translate(858 106)"><rect width="124" height="40" rx="20"/><text x="62" y="27" text-anchor="middle">Projects</text></g>
+      <g class="tag" transform="translate(858 74)"><rect width="124" height="38" rx="19"/><text x="62" y="25" text-anchor="middle">Projects</text></g>
     </a>
 
-    <!-- keyboard + mouse (decor) -->
+    <!-- mug, keyboard, mouse (decor) -->
     <g aria-hidden="true">
-      <polygon points="790,626 1050,626 1066,668 774,668" fill="#E3E6EA"/>
-      <polygon points="790,626 1050,626 1052,632 788,632" fill="#F3F5F7"/>
-      <g fill="#C6CCD3"><rect x="800" y="638" width="240" height="6" rx="3"/><rect x="796" y="650" width="248" height="6" rx="3"/></g>
-      <ellipse cx="1112" cy="652" rx="18" ry="12" fill="#E3E6EA"/>
+      <path d="M708 596 q-6 -14 2 -26 q8 -12 0 -24" fill="none" stroke="#C7CDD4" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <path d="M724 596 q-6 -14 2 -26 q8 -12 0 -24" fill="none" stroke="#C7CDD4" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      <rect x="692" y="604" width="48" height="56" rx="6" fill="#F3F5F7"/><path d="M740 616 h8 a12 12 0 0 1 0 26 h-8" fill="none" stroke="#F3F5F7" stroke-width="6"/>
+      <rect x="692" y="618" width="48" height="10" fill="#2457E6"/>
+      <polygon points="790,632 1050,632 1066,676 774,676" fill="#E3E6EA"/>
+      <polygon points="790,632 1050,632 1052,638 788,638" fill="#F3F5F7"/>
+      <g fill="#C6CCD3"><rect x="800" y="644" width="240" height="7" rx="3"/><rect x="796" y="657" width="248" height="7" rx="3"/></g>
+      <rect x="1090" y="640" width="70" height="44" rx="6" fill="#2B2F36" opacity=".9"/>
+      <ellipse cx="1124" cy="660" rx="15" ry="11" fill="#E3E6EA"/>
     </g>
 
     <!-- folder: files -->
     <a class="obj" href="#files" aria-label="Folder: CV and files">
       <g class="body">
-        <polygon class="paper" points="318,628 556,628 566,674 306,674"/>
-        <polygon class="manila2" points="300,640 380,640 388,632 446,632 452,640 572,640 584,700 290,700"/>
-        <polygon class="manila" points="296,648 578,648 590,704 284,704"/>
-        <rect x="370" y="668" width="128" height="22" rx="4" fill="#FBF6EA" transform="skewX(-6)"/>
-        <text x="510" y="684" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#5A4724">CV + FILES</text>
-        <rect class="ring" x="278" y="622" width="318" height="90" rx="10"/>
+        <rect class="f-shadow" x="244" y="700" width="360" height="10" rx="5"/>
+        <polygon class="f-manila2" points="262,600 360,600 372,588 446,588 456,600 590,600 600,704 252,704"/>
+        <g id="s-docs"></g>
+        <polygon class="f-manila" points="250,632 602,632 612,708 240,708"/>
+        <rect x="282" y="650" width="196" height="40" rx="5" fill="#FBF6EA"/>
+        <text x="294" y="667" class="mono" font-size="10" font-weight="600" fill="#5A4724" letter-spacing="1.2">CV + FILES</text>
+        <text id="s-doccount" x="294" y="683" font-size="11" fill="#6B5A35"></text>
+        <rect class="ring" x="234" y="560" width="384" height="156" rx="10"/>
       </g>
-      <g class="tag" transform="translate(372 572)"><rect width="130" height="40" rx="20"/><text x="65" y="27" text-anchor="middle">CV &amp; files</text></g>
+      <g class="tag" transform="translate(360 516)"><rect width="128" height="38" rx="19"/><text x="64" y="25" text-anchor="middle">CV &amp; files</text></g>
     </a>
 
-    <!-- smartwatch: training -->
+    <!-- smartwatch on a stand: training -->
     <a class="obj" href="#training" aria-label="Smartwatch: last workout">
       <g class="body">
-        <rect x="1160" y="636" width="200" height="34" rx="14" fill="#2A2F38"/>
-        <rect x="1214" y="614" width="92" height="78" rx="22" fill="#0B0D10"/>
-        <rect x="1222" y="621" width="76" height="64" rx="17" fill="#000"/>
-        <path d="M1246 653 a14 14 0 1 1 14 14" fill="none" stroke="#9BE15D" stroke-width="5" stroke-linecap="round"/>
-        <rect x="1276" y="642" width="14" height="5" rx="2.5" fill="#F2F4F7"/><rect x="1276" y="652" width="10" height="5" rx="2.5" fill="#8A929D"/>
-        <rect class="ring" x="1154" y="606" width="212" height="94" rx="20"/>
+        <rect class="f-shadow" x="1170" y="694" width="180" height="10" rx="5"/>
+        <path d="M1206 700 h108 l-14 -36 h-80z" fill="#D9DDE2"/>
+        <rect x="1214" y="404" width="92" height="56" rx="12" fill="#2A2F38"/>
+        <rect x="1214" y="640" width="92" height="40" rx="12" fill="#2A2F38"/>
+        <rect x="1176" y="448" width="168" height="204" rx="40" fill="#0B0D10"/>
+        <rect x="1340" y="510" width="9" height="40" rx="3" fill="#2F343C"/>
+        <rect x="1186" y="458" width="148" height="184" rx="32" fill="#000"/>
+        <text x="1202" y="484" class="mono" font-size="9" font-weight="600" fill="#9BE15D" letter-spacing="1.4">LAST WORKOUT</text>
+        <text id="s-wname" x="1202" y="508" font-size="15" font-weight="700" fill="#F2F4F7"></text>
+        <text id="s-wdate" x="1202" y="526" font-size="10" fill="#AAB2BD"></text>
+        <g id="s-wstats"></g>
+        <text id="s-wex" x="1202" y="608" font-size="9.5" fill="#AAB2BD"></text>
+        <rect class="ring" x="1168" y="396" width="190" height="312" rx="22"/>
       </g>
-      <g class="tag" transform="translate(1188 556)"><rect width="148" height="40" rx="20"/><text x="74" y="27" text-anchor="middle">Last workout</text></g>
+      <g class="tag" transform="translate(1186 352)"><rect width="148" height="38" rx="19"/><text x="74" y="25" text-anchor="middle">Last workout</text></g>
     </a>
 
-    <!-- lamp: theme toggle -->
+    <!-- lamp: light / dark mode -->
     <a class="obj" href="#lamp" id="lamp" aria-label="Desk lamp: switch light or dark mode">
       <g class="body">
-        <ellipse cx="1446" cy="652" rx="56" ry="13" fill="#2B2F36"/>
-        <path d="M1446 648 L1408 478 L1322 404" fill="none" stroke="#3A3F48" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="1408" cy="478" r="11" fill="#2B2F36"/>
-        <g transform="rotate(-28 1322 404)"><path d="M1290 384 h64 l18 44 h-100 z" fill="#E2573B"/><ellipse cx="1322" cy="428" rx="50" ry="7" fill="#FFE3AE"/></g>
-        <rect class="ring" x="1286" y="330" width="230" height="340" rx="16"/>
+        <ellipse cx="1500" cy="690" rx="54" ry="13" fill="#2B2F36"/>
+        <path d="M1500 686 L1480 500 L1440 404" fill="none" stroke="#3A3F48" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="1480" cy="500" r="11" fill="#2B2F36"/>
+        <g transform="rotate(-24 1440 404)"><path d="M1408 384 h64 l18 44 h-100 z" fill="#E2573B"/><ellipse cx="1440" cy="428" rx="50" ry="7" fill="#FFE3AE"/></g>
+        <rect class="ring" x="1380" y="350" width="184" height="356" rx="16"/>
       </g>
     </a>
   </svg>
@@ -286,170 +358,200 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   <p class="hint">Click anything on the desk</p>
 </main>
 
-<ul class="mlist" id="mlist">
-  <li><a href="#projects">Projects <span>monitor</span></a></li>
-  <li><a href="#about">About me <span>corkboard</span></a></li>
-  <li><a href="#training">Last workout <span>watch</span></a></li>
-  <li><a href="#files">CV &amp; files <span>folder</span></a></li>
-</ul>
+<ul class="mlist" id="mlist"></ul>
 
 <dialog id="dlg" aria-labelledby="dlgTitle" tabindex="-1">
-  <button class="close" id="close" type="button" aria-label="Back to desk">
+  <button class="close" id="close" type="button">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to desk</button>
-  <h1 id="dlgTitle" class="skip" style="position:absolute;left:-999px">Projects</h1>
-
-  <section class="view" data-view="projects" aria-label="Projects">
-    <div class="monitor"><div class="screen">
-      <div class="bar"><i></i><i></i><i></i>&nbsp; ~/projects</div>
-      <div class="plist" id="plist"></div>
-      <div class="pdetail" id="pdetail" aria-live="polite"></div>
-    </div></div>
-  </section>
-
-  <section class="view" data-view="about" aria-label="About me">
-    <div class="board">
-      <div class="idcard"><span class="pin"></span>
-        <div class="top"><span>ID</span><span>[ID NO.]</span></div>
-        <div class="photo">[ID photo]</div>
-        <h2>Antoniy Tsankov</h2>
-        <p class="ph">[Role / one-liner]</p>
-      </div>
-      <div class="col">
-      <div class="note"><span class="pin" style="background:#2F6BDF"></span>
-        <h3>ABOUT</h3>
-        <p class="ph">[Short description: two or three sentences about who you are, what you like building and what you care about.]</p>
-      </div>
-      <div class="links"><span class="pin" style="background:#3E9A5A"></span>
-        <a href="mailto:tonicankov@gmail.com">tonicankov@gmail.com</a>
-        <a href="https://github.com/tonicankov" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/antoniy-tsankov-aba4b5240/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="view" data-view="training" aria-label="Last workout">
-    <div class="watchwrap">
-      <div class="strap"></div>
-      <div class="watch"><div class="face">
-        <span class="lab">LAST WORKOUT</span>
-        <h2>[Workout name]</h2>
-        <div class="when">[Date] · [Time]</div>
-        <div class="stats">
-          <div><b>[--]</b><small>Duration</small></div>
-          <div><b>[--]</b><small>Volume</small></div>
-          <div><b>[--]</b><small>Avg HR</small></div>
-        </div>
-        <ul class="ex">
-          <li>[Exercise 1]<span>[sets × reps]</span></li>
-          <li>[Exercise 2]<span>[sets × reps]</span></li>
-          <li>[Exercise 3]<span>[sets × reps]</span></li>
-        </ul>
-        <span class="src">Synced from [app]</span>
-      </div></div>
-      <div class="strap b"></div>
-    </div>
-  </section>
-
-  <section class="view" data-view="files" aria-label="CV and files">
-    <div class="folder"><span class="tab">CV + FILES</span>
-      <div class="docs">
-        <article class="doc"><span class="type">PDF</span><h3>CV</h3><p class="ph">[One line on what's in it]</p><div class="lines"></div>
-          <div class="row"><a class="btn" href="cv.pdf" target="_blank" rel="noopener">Open</a><a class="btn ghost" href="cv.pdf" download>Download</a></div></article>
-        <article class="doc"><span class="type">[TYPE]</span><h3>[Document 2]</h3><p class="ph">[Short description]</p><div class="lines"></div><a class="btn ghost" href="#files">[Open]</a></article>
-        <article class="doc"><span class="type">[TYPE]</span><h3>[Document 3]</h3><p class="ph">[Short description]</p><div class="lines"></div><a class="btn ghost" href="#files">[Open]</a></article>
-      </div>
-    </div>
-  </section>
+  <h1 id="dlgTitle" class="sr">Projects</h1>
+  <div id="view"></div>
 </dialog>
 
 <script>
-(() => {
-  const projects = [1, 2, 3].map(n => ({
-    name: `[Project ${n}]`,
-    line: "[One-line summary]",
-    body: "[What it does, why you built it and one thing you're proud of in it. Two or three sentences.]",
-    stack: ["[Tech]", "[Tech]", "[Tech]"],
-    live: "#", code: "#"
-  }));
-  const titles = { projects: "Projects", about: "About me", training: "Last workout", files: "CV and files" };
-  const dlg = document.getElementById("dlg");
-  const title = document.getElementById("dlgTitle");
-  const plist = document.getElementById("plist");
-  const pdetail = document.getElementById("pdetail");
-  let opener = null, current = 0;
+/* ---------- Your content: edit this and the desk and zoomed views update together ---------- */
+const site = {
+  name: "Antoniy Tsankov",
+  role: "[Role / one-liner]",
+  idNo: "[ID NO.]",
+  about: "[Short description: two or three sentences about who you are, what you like building and what you care about.]",
+  email: "tonicankov@gmail.com",
+  github: "https://github.com/tonicankov",
+  linkedin: "https://www.linkedin.com/in/antoniy-tsankov-aba4b5240/",
+  projects: [
+    { name: "[Project 1]", line: "[One-line summary]", body: "[What it does, why you built it and one thing you're proud of in it.]", stack: ["[Tech]", "[Tech]", "[Tech]"], live: "#", code: "#" },
+    { name: "[Project 2]", line: "[One-line summary]", body: "[What it does, why you built it and one thing you're proud of in it.]", stack: ["[Tech]", "[Tech]"], live: "#", code: "#" },
+    { name: "[Project 3]", line: "[One-line summary]", body: "[What it does, why you built it and one thing you're proud of in it.]", stack: ["[Tech]", "[Tech]"], live: "#", code: "#" }
+  ],
+  workout: {
+    name: "[Workout name]", date: "[Date]", time: "[Time]", source: "[app]",
+    stats: [["[--]", "Duration"], ["[--]", "Volume"], ["[--]", "Avg HR"]],
+    exercises: [["[Exercise 1]", "[sets × reps]"], ["[Exercise 2]", "[sets × reps]"], ["[Exercise 3]", "[sets × reps]"]]
+  },
+  files: [
+    { type: "PDF", title: "CV", desc: "[One line on what's in it]", href: "cv.pdf", download: true },
+    { type: "[TYPE]", title: "[Document 2]", desc: "[Short description]", href: "#" },
+    { type: "[TYPE]", title: "[Document 3]", desc: "[Short description]", href: "#" }
+  ]
+};
+/* ------------------------------------------------------------------------------------------- */
 
-  function renderProjects() {
-    plist.innerHTML = "";
-    projects.forEach((p, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("aria-current", i === current ? "true" : "false");
-      b.innerHTML = `<b></b><small></small>`;
-      b.querySelector("b").textContent = p.name;
-      b.querySelector("small").textContent = p.line;
-      b.addEventListener("click", () => { current = i; renderProjects(); });
-      plist.appendChild(b);
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  let current = 0;
+
+  // Wrap SVG text to a width; ellipsis after maxLines.
+  function wrap(node, str, width, lh, maxLines) {
+    node.textContent = "";
+    const x = node.getAttribute("x"), words = String(str).split(/\s+/);
+    let line = [], n = 0, t = el("tspan", { x, dy: 0 });
+    node.appendChild(t);
+    for (const w of words) {
+      line.push(w); t.textContent = line.join(" ");
+      if (t.getComputedTextLength() > width && line.length > 1) {
+        line.pop(); t.textContent = line.join(" ");
+        if (++n >= maxLines) {
+          t.textContent += "…";
+          while (t.getComputedTextLength() > width && t.textContent.length > 2) t.textContent = t.textContent.slice(0, -2) + "…";
+          return;
+        }
+        line = [w]; t = el("tspan", { x, dy: lh }, w); node.appendChild(t);
+      }
+    }
+  }
+  const fit = (node, str, width) => wrap(node, str, width, 0, 1);
+
+  function paintDesk() {
+    const w = site.workout;
+    $("s-idno").textContent = site.idNo;
+    fit($("s-name"), site.name, 124);
+    fit($("s-role"), site.role, 118);
+    wrap($("s-about"), site.about, 178, 21, 5);
+    fit($("s-email"), site.email, 118);
+
+    const pl = $("s-plist"); pl.textContent = "";
+    site.projects.slice(0, 4).forEach((p, i) => {
+      const y = 214 + i * 58, on = i === current;
+      pl.appendChild(el("rect", { x: 696, y, width: 204, height: 50, rx: 6, fill: on ? "#1E2A3D" : "transparent" }));
+      if (on) pl.appendChild(el("rect", { x: 696, y, width: 3, height: 50, fill: "#3B82F6" }));
+      const t = el("text", { x: 708, y: y + 21, "font-size": 13.5, "font-weight": 700, fill: "#EEF1F5" }); pl.appendChild(t); fit(t, p.name, 184);
+      const s = el("text", { x: 708, y: y + 39, "font-size": 11, fill: "#8A94A6" }); pl.appendChild(s); fit(s, p.line, 184);
     });
-    const p = projects[current];
-    pdetail.innerHTML = `<div class="shot">[Screenshot]</div><h2></h2><p class="ph"></p><div class="chips"></div>
-      <div class="row"><a class="btn primary" target="_blank" rel="noopener">Live</a><a class="btn" target="_blank" rel="noopener">Code</a></div>`;
-    pdetail.querySelector("h2").textContent = p.name;
-    pdetail.querySelector("p").textContent = p.body;
-    pdetail.querySelector(".chips").innerHTML = p.stack.map(() => "<span></span>").join("");
-    pdetail.querySelectorAll(".chips span").forEach((s, i) => s.textContent = p.stack[i]);
-    const [live, code] = pdetail.querySelectorAll(".row a");
-    live.href = p.live; code.href = p.code;
+    const p = site.projects[current];
+    fit($("s-pname"), p.name, 230);
+    wrap($("s-pbody"), p.body, 230, 16, 3);
+    const ch = $("s-pchips"); ch.textContent = ""; let cx = 912;
+    p.stack.slice(0, 4).forEach(s => {
+      const t = el("text", { x: cx + 8, y: 423, class: "mono", "font-size": 9.5, fill: "#A9B2BF" }, s);
+      ch.appendChild(t); const tw = t.getComputedTextLength() + 16;
+      if (cx + tw > 1146) { t.remove(); return; }
+      ch.insertBefore(el("rect", { x: cx, y: 409, width: tw, height: 20, rx: 10, fill: "#1E2A3D" }), t); cx += tw + 6;
+    });
+
+    fit($("s-wname"), w.name, 120);
+    fit($("s-wdate"), `${w.date} · ${w.time}`, 120);
+    const ws = $("s-wstats"); ws.textContent = "";
+    w.stats.slice(0, 3).forEach(([v, l], i) => {
+      const x = 1196 + i * 44;
+      ws.appendChild(el("rect", { x, y: 540, width: 40, height: 44, rx: 8, fill: "#15181D" }));
+      const vt = el("text", { x: x + 5, y: 560, "font-size": 11, "font-weight": 700, fill: "#F2F4F7" }); ws.appendChild(vt); fit(vt, v, 32);
+      const lt = el("text", { x: x + 5, y: 575, "font-size": 7.5, fill: "#AAB2BD" }); ws.appendChild(lt); fit(lt, l, 32);
+    });
+    const first = w.exercises[0] ? w.exercises[0][0] : "";
+    fit($("s-wex"), `${first} +${Math.max(w.exercises.length - 1, 0)} more`, 120);
+
+    const d = $("s-docs"); d.textContent = "";
+    const shown = site.files.slice(0, 3);
+    shown.slice().reverse().forEach((f, j) => {
+      const i = shown.length - 1 - j, x = 264 + i * 114, y = 566 + i * 8;
+      d.appendChild(el("rect", { x, y, width: 106, height: 80, rx: 3, fill: "#FBFBF9", stroke: "#D9D2C2" }));
+      d.appendChild(el("text", { x: x + 10, y: y + 16, class: "mono", "font-size": 8, "font-weight": 600, fill: "#8A5A12", "letter-spacing": 1 }, f.type));
+      const t = el("text", { x: x + 10, y: y + 34, "font-size": 12, "font-weight": 700, fill: "#14171C" }); d.appendChild(t); fit(t, f.title, 88);
+    });
+    $("s-doccount").textContent = `${site.files.length} documents inside`;
+
+    $("mlist").innerHTML = [
+      ["projects", "Projects", site.projects.map(p => p.name).join(", ")],
+      ["about", "About me", site.role],
+      ["training", "Last workout", `${w.name} · ${w.date}`],
+      ["files", "CV & files", site.files.map(f => f.title).join(", ")]
+    ].map(([h, t, s]) => `<li><a href="#${h}">${esc(t)}<small>${esc(s)}</small></a></li>`).join("");
   }
 
+  const views = {
+    projects: () => { const p = site.projects[current]; return `<div class="monitor"><div class="screen"><div class="bar"><i></i><i></i><i></i>&nbsp; ~/projects</div>
+      <div class="plist">${site.projects.map((q, i) => `<button type="button" data-p="${i}" aria-current="${i === current}"><b>${esc(q.name)}</b><small>${esc(q.line)}</small></button>`).join("")}</div>
+      <div class="pdetail" aria-live="polite"><div class="shot">[Screenshot]</div><h2>${esc(p.name)}</h2><p class="ph">${esc(p.body)}</p>
+        <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
+        <div class="row"><a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">Live</a><a class="btn" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a></div></div></div></div>`; },
+    about: () => `<div class="board">
+      <div class="idcard"><span class="pin"></span><div class="top"><span>ID</span><span>${esc(site.idNo)}</span></div><div class="photo">[ID photo]</div><h2>${esc(site.name)}</h2><p>${esc(site.role)}</p></div>
+      <div class="col"><div class="note"><span class="pin" style="background:#2F6BDF"></span><h3>ABOUT</h3><p>${esc(site.about)}</p></div>
+      <div class="links"><span class="pin" style="background:#3E9A5A"></span><h3>SAY HI</h3><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><a href="${esc(site.github)}" target="_blank" rel="noopener">GitHub</a><a href="${esc(site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></div></div></div>`,
+    training: () => { const w = site.workout; return `<div class="watchwrap"><div class="strap"></div><div class="watch"><div class="face">
+      <span class="lab">LAST WORKOUT</span><h2>${esc(w.name)}</h2><div class="when">${esc(w.date)} · ${esc(w.time)}</div>
+      <div class="stats">${w.stats.map(([v, l]) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join("")}</div>
+      <ul class="ex">${w.exercises.map(([e, s]) => `<li>${esc(e)}<span>${esc(s)}</span></li>`).join("")}</ul>
+      <span class="src">Synced from ${esc(w.source)}</span></div></div><div class="strap b"></div></div>`; },
+    files: () => `<div class="folder"><span class="tab">CV + FILES</span><div class="docs">${site.files.map(f => `<article class="doc"><span class="type">${esc(f.type)}</span><h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p><div class="lines"></div>
+      <div class="row"><a class="btn" href="${esc(f.href)}" target="_blank" rel="noopener">Open</a>${f.download ? `<a class="btn ghost" href="${esc(f.href)}" download>Download</a>` : ""}</div></article>`).join("")}</div></div>`
+  };
+  const titles = { projects: "Projects", about: "About me", training: "Last workout", files: "CV and files" };
+
+  const dlg = $("dlg"), view = $("view");
+  let opener = null;
+  function render(id) {
+    view.innerHTML = views[id]();
+    view.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => {
+      current = +b.dataset.p; render("projects"); paintDesk();
+      const btn = view.querySelector(`[data-p="${current}"]`); if (btn) btn.focus();
+    }));
+  }
   function open(id) {
-    if (!titles[id]) return;
     opener = document.activeElement;
-    document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.dataset.view === id));
-    title.textContent = titles[id];
-    if (id === "projects") renderProjects();
+    $("dlgTitle").textContent = titles[id];
+    render(id);
     document.body.classList.add("inspecting");
-    const obj = document.querySelector(`.obj[href="#${id}"]`);
-    if (obj) {
-      const r = obj.getBoundingClientRect(), s = document.getElementById("cam").getBoundingClientRect();
-      document.getElementById("cam").style.transformOrigin = `${r.left + r.width / 2 - s.left}px ${r.top + r.height / 2 - s.top}px`;
-    }
+    const obj = document.querySelector(`.obj[href="#${id}"]`), cam = $("cam");
+    if (obj) { const r = obj.getBoundingClientRect(), s = cam.getBoundingClientRect(); cam.style.transformOrigin = `${r.left + r.width / 2 - s.left}px ${r.top + r.height / 2 - s.top}px`; }
     if (!dlg.open) { dlg.showModal(); dlg.focus(); }
   }
-
-  function shut() {
+  dlg.addEventListener("close", () => {
     document.body.classList.remove("inspecting");
-    if (location.hash && location.hash !== "#") history.replaceState(null, "", location.pathname + location.search);
+    if (location.hash.length > 1) history.replaceState(null, "", location.pathname + location.search);
     if (opener && opener.focus) opener.focus();
-  }
-
-  dlg.addEventListener("close", shut);
-  document.getElementById("close").addEventListener("click", () => dlg.close());
+  });
+  $("close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-
-  function route() {
-    const id = location.hash.slice(1);
-    if (titles[id]) open(id);
-    else if (dlg.open) dlg.close();
-  }
+  function route() { const id = location.hash.slice(1); if (titles[id]) open(id); else if (dlg.open) dlg.close(); }
   window.addEventListener("hashchange", route);
 
   // Desk lamp: light / dark mode
   const root = document.documentElement;
   let theme = null;
   try { theme = localStorage.getItem("theme"); } catch (e) {}
-  if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  root.dataset.theme = theme;
-  document.getElementById("lamp").addEventListener("click", e => {
+  root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  $("lamp").addEventListener("click", e => {
     e.preventDefault();
-    theme = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = theme;
-    try { localStorage.setItem("theme", theme); } catch (err) {}
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (err) {}
   });
 
-  console.log("%cHey, you opened the console.", "font:600 14px sans-serif");
-  console.log("Try the desk lamp. Or just email me: tonicankov@gmail.com");
+  // Wall clock shows the visitor's time
+  function tick() {
+    const d = new Date(), m = d.getMinutes(), h = d.getHours() % 12 + m / 60;
+    $("mHand").setAttribute("transform", `rotate(${m * 6} 1470 168)`);
+    $("hHand").setAttribute("transform", `rotate(${h * 30} 1470 168)`);
+  }
+  tick(); setInterval(tick, 30000);
 
+  console.log("%cHey, you opened the console.", "font:600 14px sans-serif");
+  console.log("Try the desk lamp. Or just email me: " + site.email);
+
+  paintDesk();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintDesk);
   route();
 })();
 </script>

@@ -4,5 +4,5 @@ My personal site: a desk you can inspect. Click the monitor for projects, the co
 
 One static `index.html` with no build step, so GitHub Pages serves it as is. Placeholder text is in square brackets.
 
-- Projects: edit the `projects` array in the script at the bottom of `index.html`.
+- Content: edit the `site` object at the top of the script in `index.html`. The desk and the zoomed views both read from it.
 - CV: add `cv.pdf` to the repository root; the folder links to it.
