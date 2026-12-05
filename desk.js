@@ -370,9 +370,28 @@ async function buildDesk() {
   const shelf = new THREE.Group(); shelf.position.set(.98, 1.3, WALL); scene.add(shelf);
   mesh(rbox(.5, .024, .16, .004), M.shelf, 0, 0, .08, shelf);
   [-.2, .2].forEach(x => { mesh(new THREE.BoxGeometry(.012, .07, .006), M.aluDark, x, -.045, .004, shelf); mesh(new THREE.BoxGeometry(.012, .006, .12), M.aluDark, x, -.015, .06, shelf); });
-  const books = [[.03, .23, 0x2E5E8C], [.024, .2, 0xC9583A], [.036, .25, 0x3C4350], [.02, .18, 0xD9B44A], [.028, .22, 0x5B8F6A], [.022, .21, 0xE9E4DA]];
-  let bx = -.22;
-  books.forEach(([w, h, c], i) => { const b = mesh(rbox(w, h, .14, .003), phys({ color: c, roughness: .6, clearcoat: .2 }), bx + w / 2, .012 + h / 2, .08, shelf); if (i === 4) { b.rotation.z = -.18; b.position.x += .02; b.position.y -= .005; } bx += w + .004; });
+  const books = [[.032, .235, 0x2E5E8C], [.024, .2, 0xC9583A], [.038, .25, 0x3C4350], [.02, .185, 0xD9B44A], [.026, .215, 0xE9E4DA], [.028, .222, 0x5B8F6A]];
+  const pages = std({ color: 0xF1EBDD, roughness: .9 }), band = std({ color: 0xE7D9A8, roughness: .5, metalness: .3 });
+  function book(w, h, c, d = .14) {
+    const g = new THREE.Group(); shelf.add(g);
+    const cover = phys({ color: c, roughness: .6, clearcoat: .15 });
+    mesh(rbox(w, h, d, .0025), cover, 0, h / 2, 0, g);
+    mesh(new THREE.BoxGeometry(w - .004, h - .006, d - .006), pages, 0, h / 2, -.003, g);
+    mesh(rbox(w * .98, h - .004, .004, .0015), cover, 0, h / 2, d / 2 - .001, g);
+    [.12, .86].forEach(f => mesh(new THREE.PlaneGeometry(w * .8, .004), band, 0, h * f, d / 2 + .0012, g, false));
+    mesh(new THREE.PlaneGeometry(w * .6, h * .32), std({ color: new THREE.Color(c).multiplyScalar(.75), roughness: .7 }), 0, h * .5, d / 2 + .0011, g, false);
+    return g;
+  }
+  let bx = -.225;
+  books.slice(0, 5).forEach(([w, h, c]) => { const g = book(w, h, c); g.position.set(bx + w / 2, .012, .08); bx += w + .002; });
+  {
+    const [w, h, c] = books[5], th = .2, g = book(w, h, c);
+    const px = bx + w * Math.cos(th) + h * Math.sin(th);
+    g.rotation.z = th;
+    // pivot about bottom-right corner: corner at local (w/2, 0) must sit at (px, 0)
+    g.position.x = px - (w / 2) * Math.cos(th);
+    g.position.y = .012 - (w / 2) * Math.sin(th);
+  }
   mesh(rbox(.11, .03, .09, .006), phys({ color: 0xE2DCCF, roughness: .7 }), .12, .027, .08, shelf);
   mesh(rbox(.1, .025, .085, .006), phys({ color: 0xB9C6D3, roughness: .7 }), .12, .055, .08, shelf);
 
