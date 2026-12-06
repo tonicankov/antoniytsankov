@@ -24,7 +24,7 @@ function routeSvg(shape) {
 const views = {
     projects: () => { const p = site.projects[current]; return `<div class="monitor"><div class="screen"><div class="bar"><i></i><i></i><i></i>&nbsp; ~/projects</div>
       <div class="plist">${site.projects.map((q, i) => `<button type="button" data-p="${i}" aria-current="${i === current}"><b>${esc(q.name)}</b><small>${esc(q.line)}</small></button>`).join("")}</div>
-      <div class="pdetail" aria-live="polite"><div class="shot">[Screenshot]</div><h2>${esc(p.name)}</h2><p class="ph">${esc(p.body)}</p>
+      <div class="pdetail" aria-live="polite">${p.shot ? `<div class="shot has"><img src="${esc(p.shot)}" alt="${esc(p.name)} screenshot"></div>` : `<div class="shot">[Screenshot]</div>`}<h2>${esc(p.name)}</h2><p class="ph">${esc(p.body)}</p>
         <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
         <div class="row"><a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">Live</a><a class="btn" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a></div></div></div></div>`; },
     about: () => `<div class="board">
@@ -319,6 +319,7 @@ async function buildDesk() {
   /* ---------- monitor ---------- */
   const mon = new THREE.Group(); mon.position.set(.13, 0, -.2); scene.add(mon);
   const MW = .88, MH = .515, screenW = .85, screenH = .478;
+  const shotCache = {};
   const screenTex = tex(2048, 1152, (g, W, H) => drawScreen(g, W, H));
   screenTex.minFilter = THREE.LinearMipmapLinearFilter;
   function drawScreen(g, W, H) {
@@ -341,7 +342,15 @@ async function buildDesk() {
     g.fillStyle = "#1A2535"; rrect(g, x0, 70 * s, pw, 230 * s, 12 * s); g.fill();
     g.fillStyle = "#26344A"; g.fillRect(x0, 112 * s, pw, 2 * s);
     g.fillStyle = "#33435C"; rrect(g, x0 + 20 * s, 86 * s, 90 * s, 12 * s, 6 * s); g.fill(); rrect(g, x0 + pw - 80 * s, 86 * s, 60 * s, 12 * s, 6 * s); g.fill();
-    g.fillStyle = "#6B7A92"; g.font = `400 ${15 * s}px 'JetBrains Mono', Menlo, Consolas, monospace`; g.textAlign = "center"; g.fillText("[Screenshot]", x0 + pw / 2, 214 * s); g.textAlign = "left";
+    const img = p.shot && shotCache[p.shot];
+    if (img && img.complete && img.naturalWidth) {
+      const bx = x0 + 8 * s, by = 120 * s, bw = pw - 16 * s, bh = 172 * s, k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+      const w = img.naturalWidth * k, h = img.naturalHeight * k;
+      g.fillStyle = "#0F1319"; g.fillRect(bx, by, bw, bh); g.drawImage(img, bx + (bw - w) / 2, by + (bh - h) / 2, w, h);
+    } else {
+      if (p.shot && !shotCache[p.shot]) { const im = new Image(); im.onload = () => screenTex.redraw(); im.src = p.shot; shotCache[p.shot] = im; }
+      g.fillStyle = "#6B7A92"; g.font = `400 ${15 * s}px 'JetBrains Mono', Menlo, Consolas, monospace`; g.textAlign = "center"; g.fillText("[Screenshot]", x0 + pw / 2, 214 * s); g.textAlign = "left";
+    }
     g.fillStyle = "#EEF1F5"; g.font = `700 ${34 * s}px 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif`; fitText(g, p.name, x0, 350 * s, pw);
     g.fillStyle = "#A9B2BF"; g.font = `400 ${21 * s}px 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif`; wrapText(g, p.body, x0, 386 * s, pw, 30 * s, 3);
     let cx = x0; g.font = `400 ${14 * s}px 'JetBrains Mono', Menlo, Consolas, monospace`;
