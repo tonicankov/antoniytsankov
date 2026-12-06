@@ -6,7 +6,19 @@ const site = window.site;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let current = 0;
+let current = 0, photoIdx = 0;
+const ICON = {
+  mail: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  code: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>',
+  card: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.8-1.8 2-2.6 3.5-2.6s2.7.8 3.5 2.6M15 9h3M15 13h3"/></svg>',
+  prev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+};
+const BOOK_COLORS = ["#2E5E8C", "#C9583A", "#3C4350", "#B8952F", "#8C8A85", "#5B8F6A"];
+function routeSvg(shape) {
+  const pts = shape.map(([x, y]) => `${(5 + x * 90).toFixed(1)},${(5 + y * 50).toFixed(1)}`).join(" ");
+  return `<svg class="route" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Route shape"><polyline points="${pts}" fill="none" stroke="#FC6A2B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
 
 /* ---------------- Dialog views ---------------- */
 const views = {
@@ -18,17 +30,21 @@ const views = {
     about: () => `<div class="board">
       <div class="idcard"><span class="pin"></span><div class="top"><span>ID</span><span>${esc(site.idNo)}</span></div><div class="photo">[ID photo]</div><h2>${esc(site.name)}</h2><p>${esc(site.role)}</p></div>
       <div class="col"><div class="note"><span class="pin" style="background:#2F6BDF"></span><h3>ABOUT</h3><p>${esc(site.about)}</p></div>
-      <div class="links"><span class="pin" style="background:#3E9A5A"></span><h3>SAY HI</h3><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><a href="${esc(site.github)}" target="_blank" rel="noopener">GitHub</a><a href="${esc(site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></div></div></div>`,
-    training: () => { const w = site.workout; return `<div class="watchwrap"><div class="strap"></div><div class="watch"><div class="face">
-      <span class="lab">LAST WORKOUT</span><h2>${esc(w.name)}</h2><div class="when">${esc(w.date)} · ${esc(w.time)}</div>
-      <div class="stats">${w.stats.map(([v, l]) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join("")}</div>
-      <ul class="ex">${w.exercises.map(([e, s]) => `<li>${esc(e)}<span>${esc(s)}</span></li>`).join("")}</ul>
-      <span class="src">Synced from ${esc(w.source)}</span></div></div><div class="strap b"></div></div>`; },
-    files: () => `<div class="folder"><span class="tab">CV + FILES</span><div class="docs">${site.files.map(f => `<article class="doc"><span class="type">${esc(f.type)}</span><h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p><div class="lines"></div>
-      <div class="row"><a class="btn" href="${esc(f.href)}" target="_blank" rel="noopener">Open</a>${f.download ? `<a class="btn ghost" href="${esc(f.href)}" download>Download</a>` : ""}</div></article>`).join("")}</div></div>`
+      <div class="links"><span class="pin" style="background:#3E9A5A"></span><h3>SAY HI</h3><a href="mailto:${esc(site.email)}">${ICON.mail}${esc(site.email)}</a><a href="${esc(site.github)}" target="_blank" rel="noopener">${ICON.code}GitHub</a><a href="${esc(site.linkedin)}" target="_blank" rel="noopener">${ICON.card}LinkedIn</a></div></div></div>`,
+    training: () => { const r = site.run; return `<div class="watchwrap"><div class="strap"></div><div class="watch"><div class="face">
+      <span class="lab">LAST RUN</span><h2>${esc(r.name)}</h2><div class="when">${esc(r.date)}</div>
+      <div class="stats"><div><b>${esc(r.distance)}</b><small>Distance</small></div><div><b>${esc(r.time)}</b><small>Time</small></div><div><b>${esc(r.pace)}</b><small>Pace</small></div></div>
+      <div class="stats"><div><b>${esc(r.elevation)}</b><small>Elevation</small></div><div><b>${esc(r.hr)}</b><small>Avg HR</small></div><div><b>${esc(r.type || "Run")}</b><small>Type</small></div></div>
+      ${r.shape ? routeSvg(r.shape) : ""}
+      <span class="src">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:#9BE15D">View on Strava</a>` : "Synced from Strava"}</span></div></div><div class="strap b"></div></div>`; },
+    files: () => `<div class="folder"><span class="tab">FILES</span><div class="docs">${site.files.map(f => `<article class="doc"><span class="type">${esc(f.type)}</span><h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p><div class="lines"></div>
+      <div class="row"><a class="btn" href="${esc(f.href)}" target="_blank" rel="noopener">Open</a></div></article>`).join("")}</div></div>`,
+    album: () => { const p = site.photos[photoIdx]; return `<div class="album"><figure><img src="${esc(p.src)}" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)}</figcaption></figure>
+      <div class="nav"><button type="button" data-a="-1" aria-label="Previous photo">${ICON.prev}</button><span class="count" aria-live="polite">${photoIdx + 1} / ${site.photos.length}</span><button type="button" data-a="1" aria-label="Next photo">${ICON.next}</button></div></div>`; },
+    books: () => `<div class="shelfview"><h2>Bookshelf</h2><p>[What the books are for: still to decide]</p><div class="spines">${site.books.map((b, i) => `<div class="spine" style="background:${BOOK_COLORS[i % BOOK_COLORS.length]};height:${190 + (i * 37) % 50}px">${esc(b.title)} · ${esc(b.author)}</div>`).join("")}</div></div>`
   };
 
-const titles = { projects: "Projects", about: "About me", training: "Last workout", files: "CV and files" };
+const titles = { projects: "Projects", about: "About me", training: "Last run", files: "Files", album: "Photo album", books: "Bookshelf" };
 const dlg = $("dlg"), view = $("view");
 let opener = null;
 
@@ -38,7 +54,18 @@ function render(id) {
     current = +b.dataset.p; render("projects"); desk && desk.repaintScreen();
     const btn = view.querySelector(`[data-p="${current}"]`); if (btn) btn.focus();
   }));
+  view.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => stepPhoto(+b.dataset.a, b.dataset.a)));
 }
+function stepPhoto(d, refocus) {
+  photoIdx = (photoIdx + d + site.photos.length) % site.photos.length;
+  render("album"); desk && desk.setAlbum(photoIdx);
+  if (refocus) { const b = view.querySelector(`[data-a="${refocus}"]`); if (b) b.focus(); }
+  const nx = new Image(); nx.src = site.photos[(photoIdx + 1) % site.photos.length].src;
+}
+addEventListener("keydown", e => {
+  if (!dlg.open || !view.querySelector(".album")) return;
+  if (e.key === "ArrowRight") stepPhoto(1); else if (e.key === "ArrowLeft") stepPhoto(-1);
+});
 function showDialog(id) {
   $("dlgTitle").textContent = titles[id];
   render(id);
@@ -61,12 +88,36 @@ dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 function route() { const id = location.hash.slice(1); if (titles[id]) open(id); else if (dlg.open) dlg.close(); }
 addEventListener("hashchange", route);
 
-$("mlist").innerHTML = [
-  ["projects", "Projects", site.projects.map(p => p.name).join(", ")],
-  ["about", "About me", site.role],
-  ["training", "Last workout", `${site.workout.name} · ${site.workout.date}`],
-  ["files", "CV & files", site.files.map(f => f.title).join(", ")]
-].map(([h, t, s]) => `<li><a href="#${h}">${esc(t)}<small>${esc(s)}</small></a></li>`).join("");
+function paintList() {
+  $("mlist").innerHTML = [
+    ["projects", "Projects", site.projects.map(p => p.name).join(", ")],
+    ["about", "About me", site.role],
+    ["training", "Last run", `${site.run.distance} · ${site.run.date}`],
+    ["album", "Photos", `${site.photos.length} photos`],
+    ["files", "Files", site.files.map(f => f.title).join(", ")]
+  ].map(([h, t, s]) => `<li><a href="#${h}">${esc(t)}<small>${esc(s)}</small></a></li>`).join("");
+}
+paintList();
+
+/* ---------------- Strava: last run ---------------- */
+function formatRun(d) {
+  const dur = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? `${h}:${String(m).padStart(2, "0")}` : `${m}`) + `:${String(x).padStart(2, "0")}`; };
+  const km = d.distance_m / 1000, pace = d.moving_time_s / km;
+  const date = new Date(d.start_date_local);
+  return {
+    name: d.name || "Run", type: d.type || "Run",
+    date: date.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) + " · " + date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }),
+    distance: `${km.toFixed(2)} km`, distanceNum: km.toFixed(2), time: dur(d.moving_time_s),
+    pace: `${dur(pace)} /km`, elevation: `${Math.round(d.elevation_m || 0)} m`,
+    hr: d.avg_hr ? `${Math.round(d.avg_hr)} bpm` : "–", url: d.url || null, shape: d.shape || null
+  };
+}
+fetch(site.stravaData, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !d.distance_m) return;
+  site.run = formatRun(d); paintList();
+  desk && desk.repaintWatch();
+  if (dlg.open && $("dlgTitle").textContent === titles.training) render("training");
+}).catch(() => {});
 
 /* ---------------- Theme ---------------- */
 const root = document.documentElement;
@@ -227,14 +278,15 @@ async function buildDesk() {
   sorted.forEach(([x0, x1, yb]) => { rail(cx0, x0, cabBot, oTop); rail(x0, x1, cabBot, yb); cx0 = x1; });
   rail(cx0, R, cabBot, oTop);
   const cavityMat = std({ color: 0x1B130D, roughness: 1, side: THREE.BackSide });
-  openings.forEach(([x, w, h]) => mesh(new THREE.BoxGeometry(w, h, cavD), cavityMat, x, oTop - h / 2, frameZ + frameD / 2 - cavD / 2, scene, false));
+  openings.forEach(([x, w, h]) => mesh(new THREE.BoxGeometry(w - .004, h - .004, cavD), cavityMat, x, oTop - h / 2, frameZ + frameD / 2 - .004 - cavD / 2, scene, false));
+  const drawerZ = frameZ + frameD / 2 + .0015;
   mesh(rbox(DW - .02, TOP - .045 - cabinetH, .7, .003), M.deskSide, 0, (TOP - .045 - cabinetH) / 2, -.05);
   mesh(new THREE.BoxGeometry(DW - .02, .004, .004), std({ color: 0x3A2A1E, roughness: .8 }), 0, TOP - .045 - cabinetH - .002, .31);
   // drawers
   const drawers = [];
   function addDrawer(x, w, h, label) {
-    const g = new THREE.Group(); g.position.set(x, TOP - .045 - .012 - h / 2, cabFrontZ); scene.add(g);
-    const front = mesh(rbox(w, h, .022, .004), M.deskSide, 0, 0, .011, g);
+    const g = new THREE.Group(); g.position.set(x, TOP - .045 - .012 - h / 2, drawerZ); scene.add(g);
+    const front = mesh(rbox(w + .012, h + .008, .022, .004), M.deskSide, 0, 0, .011, g);
     mesh(rbox(w * .42, .012, .012, .005), M.alu, 0, 0, .03, g);
     [-1, 1].forEach(s => mesh(new THREE.CylinderGeometry(.005, .005, .016, 12).rotateX(Math.PI / 2), M.alu, s * w * .19, 0, .024, g));
     // drawer body (visible when pulled out)
@@ -354,7 +406,16 @@ async function buildDesk() {
   paper(.2, .14, 560, (g, W, H) => {
     g.fillStyle = "#F4DD7C"; g.fillRect(0, 0, W, H);
     g.fillStyle = "#14171C"; g.font = `600 34px ${MONO}`; g.fillText("SAY HI", 32, 66);
-    g.font = `600 42px ${SANS}`; fitText(g, site.email, 32, 140, W - 64); g.fillText("GitHub", 32, 210); g.fillText("LinkedIn", 32, 276);
+    const icon = (kind, x, y) => {
+      g.save(); g.translate(x, y); g.scale(1.6, 1.6); g.strokeStyle = "#14171C"; g.lineWidth = 2.2; g.lineCap = g.lineJoin = "round";
+      g.stroke(new Path2D({ mail: "M3 5h18v14H3zM3 7l9 6 9-6", code: "M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16", card: "M3 4h18v16H3zM5.5 17c.8-1.8 2-2.6 3.5-2.6s2.7.8 3.5 2.6M15 9h3M15 13h3" }[kind]));
+      if (kind === "card") { g.beginPath(); g.arc(9, 11, 2.5, 0, 7); g.stroke(); }
+      g.restore();
+    };
+    g.font = `600 40px ${SANS}`;
+    icon("mail", 30, 102); fitText(g, site.email, 84, 140, W - 110);
+    icon("code", 30, 170); g.fillText("GitHub", 84, 208);
+    icon("card", 30, 238); g.fillText("LinkedIn", 84, 276);
   }, .03, -.165, -.04);
   pin(.03, -.11, M.pinGreen);
   paper(.08, .095, 300, (g, W, H) => { g.fillStyle = "#FBFBF9"; g.fillRect(0, 0, W, H); g.fillStyle = "#B9C3CE"; g.fillRect(18, 18, W - 36, W - 36); g.fillStyle = "#8E9DAD"; g.beginPath(); g.moveTo(18, W - 18); g.lineTo(110, 150); g.lineTo(170, 210); g.lineTo(220, 170); g.lineTo(W - 18, W - 18); g.fill(); }, .28, -.16, .1);
@@ -383,8 +444,9 @@ async function buildDesk() {
   const books = [[.032, .235, 0x2E5E8C], [.024, .2, 0xC9583A], [.038, .25, 0x3C4350], [.02, .185, 0xD9B44A], [.026, .215, 0xE9E4DA], [.028, .222, 0x5B8F6A]];
   const decal = o => std({ ...o, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
   const band = decal({ color: 0xE7D9A8, roughness: .5, metalness: .3 });
+  const bookGroup = new THREE.Group(); shelf.add(bookGroup);
   function book(w, h, c, d = .14) {
-    const g = new THREE.Group(); shelf.add(g);
+    const g = new THREE.Group(); bookGroup.add(g);
     const cover = phys({ color: c, roughness: .6, clearcoat: .15 });
     mesh(rbox(w, h, d, .0025), cover, 0, h / 2, 0, g);
     [.12, .86].forEach(f => mesh(new THREE.PlaneGeometry(w * .8, .004), band, 0, h * f, d / 2 + .002, g, false));
@@ -401,8 +463,28 @@ async function buildDesk() {
     g.position.x = px - (w / 2) * Math.cos(th);
     g.position.y = .012 - (w / 2) * Math.sin(th);
   }
-  mesh(rbox(.11, .03, .09, .006), phys({ color: 0xE2DCCF, roughness: .7 }), .12, .027, .08, shelf);
-  mesh(rbox(.1, .025, .085, .006), phys({ color: 0xB9C6D3, roughness: .7 }), .12, .055, .08, shelf);
+  interactive("books", bookGroup, .006);
+  // photo album, standing and leaning back against the wall
+  const album = new THREE.Group(); album.position.set(.15, .012, .075); album.rotation.x = -.1; shelf.add(album);
+  const albumCover = phys({ color: 0x3B2F2A, roughness: .55, clearcoat: .25 });
+  mesh(rbox(.15, .19, .032, .005), albumCover, 0, .095, 0, album);
+  mesh(new THREE.BoxGeometry(.136, .182, .026), std({ color: 0xF1EBDD, roughness: .9 }), .004, .095, 0, album);
+  mesh(rbox(.016, .192, .034, .005), phys({ color: 0x2A211D, roughness: .5, clearcoat: .3 }), -.068, .095, 0, album);
+  mesh(new THREE.PlaneGeometry(.112, .088), decal({ color: 0xFBFBF9, roughness: .8 }), .006, .112, .0166, album, false);
+  const albumPhotoMat = decal({ color: 0xffffff, roughness: .6 });
+  mesh(new THREE.PlaneGeometry(.1, .076), albumPhotoMat, .006, .112, .0172, album, false);
+  const albumLabel = tex(320, 80, (g, W, H) => { g.fillStyle = "#3B2F2A"; g.fillRect(0, 0, W, H); g.fillStyle = "#E7D9A8"; g.font = "600 34px 'JetBrains Mono', Menlo, Consolas, monospace"; g.textAlign = "center"; g.fillText("PHOTOS", W / 2, 54); });
+  mesh(new THREE.PlaneGeometry(.07, .0175), decal({ map: albumLabel, roughness: .6 }), .006, .042, .0168, album, false);
+  const loader = new THREE.TextureLoader();
+  function setAlbum(i) {
+    const p = site.photos[i]; if (!p) return;
+    loader.load(p.thumb, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+      const img = t.image, ar = img.width / img.height, want = .1 / .076;
+      t.repeat.set(ar > want ? want / ar : 1, ar > want ? 1 : ar / want); t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2);
+      if (albumPhotoMat.map) albumPhotoMat.map.dispose(); albumPhotoMat.map = t; albumPhotoMat.needsUpdate = true; });
+  }
+  setAlbum(0);
+  interactive("album", album, .008);
 
   /* ---------- plant ---------- */
   const plant = new THREE.Group(); plant.position.set(-1.06, TOP, -.12); scene.add(plant);
@@ -457,7 +539,7 @@ async function buildDesk() {
   mesh(new THREE.BoxGeometry(.21, .003, .3), M.paper, .004, .019, .004, folder);
   mesh(new THREE.BoxGeometry(.226, .003, .3), M.manila, 0, .0215, .006, folder);
   mesh(rbox(.07, .003, .02, .002), M.manila, -.06, .0215, -.158, folder);
-  const labelTex = tex(400, 110, (g, W, H) => { g.fillStyle = "#FBF6EA"; g.fillRect(0, 0, W, H); g.fillStyle = "#5A4724"; g.font = "600 38px 'JetBrains Mono', Menlo, Consolas, monospace"; g.fillText("CV + FILES", 28, 70); });
+  const labelTex = tex(400, 110, (g, W, H) => { g.fillStyle = "#FBF6EA"; g.fillRect(0, 0, W, H); g.fillStyle = "#5A4724"; g.font = "600 38px 'JetBrains Mono', Menlo, Consolas, monospace"; g.fillText("FILES", 28, 70); });
   mesh(new THREE.PlaneGeometry(.09, .025).rotateX(-Math.PI / 2), std({ map: labelTex, roughness: .9, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), -.04, .0245, .1, folder, false);
   const pen = mesh(new THREE.CylinderGeometry(.0045, .0045, .14, 20).rotateZ(Math.PI / 2), phys({ color: 0x1F2A44, roughness: .25, clearcoat: .8 }), .03, .0275, .02, folder); pen.rotation.y = .7;
   interactive("files", folder);
@@ -465,10 +547,13 @@ async function buildDesk() {
   /* ---------- watch (lying flat) ---------- */
   const watch = new THREE.Group(); watch.position.set(.74, TOP, .19); watch.rotation.y = -.55; watch.scale.setScalar(1.5); scene.add(watch);
   const timeTex = tex(256, 300, (g, W, H) => {
-    g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
-    const d = new Date(); g.fillStyle = "#F2F4F7"; g.font = "700 82px 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif"; g.textAlign = "center";
-    g.fillText(d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }), W / 2, 160);
-    g.fillStyle = "#22262D"; rrect(g, 58, 196, 140, 14, 7); g.fill(); g.fillStyle = "#9BE15D"; rrect(g, 58, 196, 92, 14, 7); g.fill();
+    const r = site.run, F = "'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif";
+    g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.textAlign = "center";
+    g.fillStyle = "#FC6A2B"; g.font = "600 24px 'JetBrains Mono', Menlo, monospace"; g.fillText("LAST RUN", W / 2, 58);
+    g.fillStyle = "#F2F4F7"; g.font = `700 86px ${F}`; g.fillText(r.distanceNum || r.distance.replace(" km", ""), W / 2, 150);
+    g.fillStyle = "#AAB2BD"; g.font = `600 28px ${F}`; g.fillText("km", W / 2, 184);
+    g.fillStyle = "#F2F4F7"; g.font = `600 30px ${F}`; g.fillText(r.pace, W / 2, 232);
+    g.fillStyle = "#8A929D"; g.font = `400 22px ${F}`; fitText(g, r.date.split(" · ")[0], W / 2, 270, 220);
   });
   mesh(rbox(.024, .0045, .095, .0022), M.strap, 0, .0024, -.064, watch);
   mesh(rbox(.024, .0045, .105, .0022), M.strap, 0, .0024, .069, watch);
@@ -527,7 +612,9 @@ async function buildDesk() {
     projects: { pos: new THREE.Vector3(.13, 1.12, .9), target: new THREE.Vector3(.13, 1.12, -.2) },
     about: { pos: new THREE.Vector3(-.83, 1.44, .6), target: new THREE.Vector3(-.83, 1.46, WALL) },
     training: { pos: new THREE.Vector3(.74, 1.1, .55), target: new THREE.Vector3(.74, TOP, .19) },
-    files: { pos: new THREE.Vector3(-.76, 1.2, .62), target: new THREE.Vector3(-.76, TOP, .17) }
+    files: { pos: new THREE.Vector3(-.76, 1.2, .62), target: new THREE.Vector3(-.76, TOP, .17) },
+    album: { pos: new THREE.Vector3(1.13, 1.45, .25), target: new THREE.Vector3(1.13, 1.39, WALL + .08) },
+    books: { pos: new THREE.Vector3(.86, 1.45, .3), target: new THREE.Vector3(.86, 1.41, WALL + .08) }
   };
   function frameHome() {
     const w = canvas.clientWidth, h = canvas.clientHeight; camera.aspect = w / h;
@@ -585,13 +672,12 @@ async function buildDesk() {
     // hover lift
     new Set(hits.map(m => m.userData.target)).forEach(g => { const u = g.userData; u.hover += ((g === hovered ? 1 : 0) - u.hover) * .15; g.position.y = u.baseY + u.hover * u.lift; });
     // drawers
-    drawers.forEach(d => { const goalT = d.open ? 1 : (d === hoveredDrawer ? .06 : 0); d.t += (goalT - d.t) * (reduceMotion ? 1 : .09); d.group.position.z = cabFrontZ + d.t * .2; });
+    drawers.forEach(d => { const goalT = d.open ? 1 : (d === hoveredDrawer ? .06 : 0); d.t += (goalT - d.t) * (reduceMotion ? 1 : .09); d.group.position.z = drawerZ + d.t * .2; });
     // steam
     steam.forEach((s, i) => { const ph = (t * .5 + i * .5) % 1; s.material.opacity = Math.sin(ph * Math.PI) * .22; s.position.y = ph * .03; });
     // clock + watch
     const now = new Date(), sec = now.getSeconds() + now.getMilliseconds() / 1000, min = now.getMinutes() + sec / 60, hr = (now.getHours() % 12) + min / 60;
     sH.rotation.z = -sec / 60 * Math.PI * 2; mH.rotation.z = -min / 60 * Math.PI * 2; hH.rotation.z = -hr / 12 * Math.PI * 2;
-    if (now.getMinutes() !== clockTick.last) { clockTick.last = now.getMinutes(); timeTex.redraw(); }
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
   }
@@ -601,6 +687,8 @@ async function buildDesk() {
   return {
     applyTheme,
     repaintScreen() { screenTex.redraw(); },
+    repaintWatch() { timeTex.redraw(); },
+    setAlbum,
     focus(id) { goal = shots[id] || home; hovered = null; return new Promise(r => { if (goal === home || reduceMotion) r(); else focusResolve = r; setTimeout(() => { if (focusResolve) { focusResolve(); focusResolve = null; } }, 1200); }); },
     unfocus() { goal = home; focusResolve = null; }
   };

@@ -1,0 +1,52 @@
+name: Strava last run
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"   # every two hours
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Only for the first setup: the code from the Strava authorize page"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: strava
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load the saved token
+        env:
+          STRAVA_TOKEN_KEY: ${{ secrets.STRAVA_TOKEN_KEY }}
+        run: |
+          if git fetch -q origin strava-data 2>/dev/null; then
+            git show FETCH_HEAD:token.enc > token.enc || true
+            git show FETCH_HEAD:strava.json > previous.json || true
+          fi
+          if [ -s token.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:STRAVA_TOKEN_KEY -in token.enc -out refresh_token.txt || rm -f refresh_token.txt
+          fi
+
+      - name: Fetch the last run
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_CODE: ${{ inputs.code }}
+        run: python3 scripts/strava.py
+
+      - name: Save to the strava-data branch
+        env:
+          STRAVA_TOKEN_KEY: ${{ secrets.STRAVA_TOKEN_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:STRAVA_TOKEN_KEY -in refresh_token.txt -out out/token.enc
+          cd out
+          git init -q -b strava-data
+          git add strava.json token.enc
+          git -c user.name="Antoniy Tsankov" -c user.email="tonicankov@gmail.com" commit -q -m "Update last run"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" strava-data
