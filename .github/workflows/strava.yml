@@ -18,9 +18,24 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      - name: Check Strava is set up
+        id: setup
+        env:
+          ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          KEY: ${{ secrets.STRAVA_TOKEN_KEY }}
+        run: |
+          if [ -n "$ID" ] && [ -n "$SECRET" ] && [ -n "$KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Strava secrets not set yet, skipping. See README for setup."
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.setup.outputs.ready == 'true'
 
       - name: Load the saved token
+        if: steps.setup.outputs.ready == 'true'
         env:
           STRAVA_TOKEN_KEY: ${{ secrets.STRAVA_TOKEN_KEY }}
         run: |
@@ -33,6 +48,7 @@ jobs:
           fi
 
       - name: Fetch the last run
+        if: steps.setup.outputs.ready == 'true'
         env:
           STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
           STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
@@ -40,6 +56,7 @@ jobs:
         run: python3 scripts/strava.py
 
       - name: Save to the strava-data branch
+        if: steps.setup.outputs.ready == 'true'
         env:
           STRAVA_TOKEN_KEY: ${{ secrets.STRAVA_TOKEN_KEY }}
           GH_TOKEN: ${{ github.token }}
